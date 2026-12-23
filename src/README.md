@@ -2,7 +2,8 @@
 home: true
 catalog: false
 icon: house
-title: 项目主页
+title: 首页
+description: SLsec 实验室 —— 平顶山学院信息工程学院网络安全实验室，专注于 CTF 竞赛训练、漏洞研究与安全工具开发，提供 CTF 入门手册、Writeup 实战记录与团队知识库。
 heroImage: /emblem.svg
 heroImageDark: /emblem-dark.svg
 bgImage: /assets/bg/parchment.svg
