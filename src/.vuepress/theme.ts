@@ -4,7 +4,7 @@ import { zhNavbar } from "./navbar/index.js";
 import { zhSidebar } from "./sidebar/index.js";
 
 export default hopeTheme({
-  hostname: "https://pdsu-slsec.github.io",
+  hostname: "https://slsec.top",
 
   author: {
     name: "SLsec 实验室",
@@ -115,7 +115,7 @@ export default hopeTheme({
       json: true,
       channel: {
         title: "SLsec 实验室",
-        link: "https://pdsu-slsec.github.io",
+        link: "https://slsec.top",
         description:
           "平顶山学院信息工程学院 SLsec 网络安全实验室 —— CTF 入门手册、实战 Writeup 与团队知识库",
         copyright: "© 2026 SLsec 实验室",
