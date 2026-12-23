@@ -44,5 +44,11 @@ export const zhSidebar = sidebar({
       link: "slides/",
       children: "structure",
     },
+    {
+      text: "参与贡献",
+      icon: "mdi:heart",
+      prefix: "contribute/",
+      link: "contribute/",
+    },
   ],
 });

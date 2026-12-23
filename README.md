@@ -42,6 +42,7 @@ pnpm run docs:build
 | `src/wiki/ctf/` | CTF 速查卡片（Web / Reverse / Pwn / Crypto / Misc 等） |
 | `src/slides/` | 幻灯片说明页；真正的静态 HTML 幻灯片放在 `src/.vuepress/public/slides/` |
 | `src/friends/README.md` | 友链 · 实验室成员页（成员博客导航） |
+| `src/contribute/README.md` | 参与贡献：贡献方式、内容规范与企业合作说明 |
 | `src/README.md` | 站点首页（Hero、各章节入口、跑马灯与页尾 CTA） |
 
 站点配置、导航与视觉：
