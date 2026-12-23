@@ -1,0 +1,84 @@
+// =====================================================
+// SLsec 实验室调色板 —— Claude 风格暖色系统
+// Parchment / Ivory / Terracotta / Warm Charcoal
+// 所有中性色都带一点暖黄或橄榄底调，不使用冷灰蓝
+// =====================================================
+
+// 背景：羊皮纸（浅色） / 近黑暖炭（深色）
+$vp-c-bg: (
+  light: #f5f4ed,
+  dark: #141413,
+);
+$vp-c-bg-alt: (
+  light: #f0eee6,
+  dark: #1f1e1c,
+);
+$vp-c-bg-elv: (
+  light: #faf9f5,
+  dark: #30302e,
+);
+$vp-c-bg-soft: (
+  light: #f0eee6,
+  dark: #1f1e1c,
+);
+$vp-c-bg-elv-soft: (
+  light: #faf9f5,
+  dark: #30302e,
+);
+
+// 文字：近黑暖炭 / 象牙白
+$vp-c-text: (
+  light: #141413,
+  dark: #faf9f5,
+);
+
+// 边框与分隔线：奶油色暖边
+$vp-c-border: (
+  light: #d1cfc5,
+  dark: #4a4a46,
+);
+$vp-c-divider: (
+  light: #e8e6dc,
+  dark: #30302e,
+);
+$vp-c-shadow: (
+  light: rgb(20 20 19 / 10%),
+  dark: rgb(0 0 0 / 40%),
+);
+
+// 控件底色
+$vp-c-control: (
+  light: rgb(94 93 89 / 9%),
+  dark: rgb(176 174 165 / 10%),
+);
+$vp-c-control-hover: (
+  light: rgb(94 93 89 / 16%),
+  dark: rgb(176 174 165 / 17%),
+);
+$vp-c-control-disabled: (
+  light: #e8e6dc,
+  dark: #30302e,
+);
+
+// 品牌色：陶土红 Terracotta / 珊瑚 Coral
+$vp-c-accent: (
+  light: #c96442,
+  dark: #d97757,
+);
+$vp-c-accent-bg: (
+  light: #c96442,
+  dark: #d97757,
+);
+$vp-c-accent-hover: (
+  light: #b55536,
+  dark: #e08a6c,
+);
+$vp-c-accent-soft: (
+  light: #f7e9e2,
+  dark: rgb(201 100 66 / 17%),
+);
+
+// 字体：英文用 Times New Roman，中文标题用宋体/思源宋体，正文用思源黑体
+$vp-font: '"Times New Roman", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"';
+$vp-font-heading: '"Times New Roman", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Source Han Serif SC", Georgia, serif';
+$vp-font-mono: '"JetBrains Mono", "Cascadia Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';

@@ -1,0 +1,15 @@
+// 主题色：陶土红 Terracotta（Claude 品牌强调色）
+$theme-color: #c96442;
+
+// 标签 / 分类使用的暖色序列（陶土、赭石、鼠尾草、黏土、橄榄、绯红）
+$colors: #c96442, #d97757, #a3773f, #74835f, #b06b4b, #96704a, #84814f, #b53333, #5e7a73;
+
+// 代码块配色：象牙纸面 + 暖墨色
+$code-color: (
+  light: #3d3d3a,
+  dark: #e0ded5,
+);
+$code-bg-color: (
+  light: #faf9f5,
+  dark: #1f1e1c,
+);

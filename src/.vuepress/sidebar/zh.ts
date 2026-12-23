@@ -1,0 +1,34 @@
+import { sidebar } from "vuepress-theme-hope";
+
+export const zhSidebar = sidebar({
+  "/": [
+    {
+      text: "SLsec · 实验室与 CTF",
+      icon: "solar:hourglass-broken",
+      prefix: "ctf/",
+      link: "ctf/",
+      children: "structure",
+    },
+    {
+      text: "纸上得来",
+      icon: "codicon:note",
+      prefix: "articles/",
+      link: "articles/",
+      children: "structure",
+    },
+    {
+      text: "Wiki · CTF 速查",
+      icon: "mdi:earth",
+      prefix: "wiki/ctf/",
+      link: "wiki/ctf/",
+      children: "structure",
+    },
+    {
+      text: "幻灯片",
+      icon: "chalkboard",
+      prefix: "slides/",
+      link: "slides/",
+      children: "structure",
+    },
+  ],
+});
