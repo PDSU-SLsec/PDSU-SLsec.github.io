@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="18%" r="55%">
+      <stop offset="0" stop-color="#f0ead9"/>
+      <stop offset="1" stop-color="#f5f4ed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="olive" cx="12%" cy="88%" r="45%">
+      <stop offset="0" stop-color="#e3e4d3"/>
+      <stop offset="1" stop-color="#f5f4ed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#f5f4ed"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <rect width="1600" height="1000" fill="url(#olive)"/>
+
+  <!-- 有机的手绘弧线 -->
+  <path d="M980 640c110-120 280-80 350-200 56-96-30-180-130-140" fill="none" stroke="#c96442" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 13" opacity=".2"/>
+  <path d="M1080 740c140-70 260-40 390-150" fill="none" stroke="#6b7d5c" stroke-width="3" stroke-linecap="round" stroke-dasharray="1.5 11" opacity=".28"/>
+  <path d="M-40 250c120 40 210 10 300-60" fill="none" stroke="#30302e" stroke-width="2.5" stroke-linecap="round" opacity=".08"/>
+  <circle cx="1330" cy="200" r="120" fill="#e9e4d3" opacity=".55"/>
+  <circle cx="240" cy="830" r="170" fill="#e7e4d5" opacity=".5"/>
+  <circle cx="1430" cy="770" r="6" fill="#c96442" opacity=".28"/>
+  <circle cx="1290" cy="700" r="4" fill="#6b7d5c" opacity=".38"/>
+  <circle cx="330" cy="240" r="4.5" fill="#c96442" opacity=".25"/>
+
+  <!-- 纸面细点 -->
+  <g fill="#30302e" opacity=".07">
+    <circle cx="140" cy="140" r="1.6"/><circle cx="180" cy="140" r="1.6"/><circle cx="140" cy="180" r="1.6"/><circle cx="180" cy="180" r="1.6"/>
+    <circle cx="1460" cy="880" r="1.6"/><circle cx="1500" cy="880" r="1.6"/><circle cx="1460" cy="920" r="1.6"/><circle cx="1500" cy="920" r="1.6"/>
+  </g>
+</svg>
