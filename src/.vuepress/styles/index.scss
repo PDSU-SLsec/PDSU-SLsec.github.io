@@ -2213,3 +2213,265 @@ em {
     animation-iteration-count: 1 !important;
   }
 }
+
+// ============================================================
+// 友链页（VPCard）
+// ============================================================
+#app .vp-card-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 1.4rem 0;
+}
+
+#app .vp-card-container .vp-card {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: none;
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--sl-line-strong);
+  border-radius: 16px;
+  background: var(--sl-surface) !important;
+  box-shadow: var(--sl-shadow-whisper);
+  color: inherit;
+  text-decoration: none !important;
+  transition:
+    transform 0.25s var(--sl-ease),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+#app .vp-card-container .vp-card:hover {
+  border-color: var(--sl-ring);
+  background: var(--sl-surface) !important;
+  box-shadow:
+    var(--sl-shadow-ring),
+    var(--sl-shadow-whisper);
+  transform: translateY(-2px);
+}
+
+#app .vp-card-logo {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  margin-inline-end: 16px;
+  border: 1px solid var(--sl-line-strong);
+  border-radius: 12px;
+  background: var(--sl-chip);
+  object-fit: cover;
+}
+
+#app .vp-card-content {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#app .vp-card-title {
+  color: var(--sl-text);
+  font-family: var(--sl-font-display);
+  font-size: 1.16rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+#app .vp-card hr {
+  margin: 0.25em 0;
+  border: none;
+  border-top: 1px solid var(--sl-line-strong);
+}
+
+#app .vp-card-desc {
+  color: var(--sl-text-2);
+  font-family: var(--sl-font-body);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+#app .vp-card-container .vp-card::after {
+  content: "↗";
+  flex: 0 0 auto;
+  margin-left: 10px;
+  color: var(--sl-text-3);
+  font-family: var(--sl-font-body);
+  font-size: 0.9rem;
+  transition:
+    transform 0.25s var(--sl-ease),
+    color 0.25s ease;
+}
+
+#app .vp-card-container .vp-card:hover::after {
+  color: var(--sl-accent);
+  transform: translate(2px, -2px);
+}
+
+// ============================================================
+// 沙龙分区
+// ============================================================
+#app .sl-salon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 1.4rem 0;
+}
+
+#app .sl-salon-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--sl-line-strong);
+  border-radius: 16px;
+  background: var(--sl-surface);
+  box-shadow: var(--sl-shadow-whisper);
+  transition:
+    transform 0.25s var(--sl-ease),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+#app .sl-salon-card:hover {
+  border-color: var(--sl-ring);
+  box-shadow:
+    var(--sl-shadow-ring),
+    var(--sl-shadow-whisper);
+  transform: translateY(-2px);
+}
+
+#app .sl-salon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+#app .sl-salon-tag {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 24px;
+  background: var(--sl-chip);
+  color: var(--sl-charcoal);
+  font-family: var(--sl-font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+#app .sl-salon-tag.is-accent {
+  background: var(--sl-accent-soft);
+  color: var(--sl-accent);
+}
+
+#app .sl-salon-tag.is-sage {
+  background: var(--sl-sage-soft);
+  color: var(--sl-sage);
+}
+
+#app [vp-content] .sl-salon-card h3 {
+  margin: 0 0 6px;
+  color: var(--sl-text);
+  font-family: var(--sl-font-display);
+  font-size: 1.24rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+}
+
+#app [vp-content] .sl-salon-card p {
+  margin: 0;
+  color: var(--sl-text-2);
+  font-family: var(--sl-font-body);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+#app [vp-content] .sl-salon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 12px;
+}
+
+#app [vp-content] .sl-salon-actions-start {
+  justify-content: flex-start;
+  margin: 0 0 16px;
+}
+
+#app [vp-content] a.sl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border: 1px solid var(--sl-line-strong);
+  border-radius: 12px;
+  background: var(--sl-surface-2);
+  box-shadow: 0 0 0 1px var(--sl-line-strong);
+  color: var(--sl-text) !important;
+  font-family: var(--sl-font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none !important;
+  transition:
+    transform 0.22s var(--sl-ease),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+#app [vp-content] a.sl-btn:hover {
+  border-color: var(--sl-ring);
+  background: var(--sl-sand);
+  box-shadow: 0 0 0 1px var(--sl-ring);
+  color: var(--sl-text) !important;
+  transform: translateY(-1px);
+}
+
+#app [vp-content] a.sl-btn.is-primary {
+  border-color: var(--sl-accent);
+  background: var(--sl-accent);
+  box-shadow: 0 0 0 1px var(--sl-accent);
+  color: var(--sl-accent-ink) !important;
+}
+
+#app [vp-content] a.sl-btn.is-primary:hover {
+  border-color: var(--sl-accent-strong);
+  background: var(--sl-accent-strong);
+  box-shadow: 0 0 0 1px var(--sl-accent-strong);
+  color: var(--sl-accent-ink) !important;
+}
+
+#app .sl-deck-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 16px 0 20px;
+  overflow: hidden;
+  border: 1px solid var(--sl-line-strong);
+  border-radius: 16px;
+  background: var(--sl-surface);
+  box-shadow: var(--sl-shadow-whisper);
+}
+
+#app .sl-deck-embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+@media (max-width: 959px) {
+  #app .sl-salon-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 719px) {
+  #app .vp-card-container,
+  #app .sl-salon-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

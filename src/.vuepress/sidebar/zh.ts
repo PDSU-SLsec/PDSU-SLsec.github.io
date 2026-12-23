@@ -24,6 +24,13 @@ export const zhSidebar = sidebar({
       children: "structure",
     },
     {
+      text: "沙龙",
+      icon: "mdi:account-voice",
+      prefix: "salon/",
+      link: "salon/",
+      children: "structure",
+    },
+    {
       text: "幻灯片",
       icon: "chalkboard",
       prefix: "slides/",

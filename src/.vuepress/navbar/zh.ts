@@ -50,8 +50,10 @@ export const zhNavbar = navbar([
       },
     ],
   },
+  "/salon/",
   "/articles/",
   "/slides/",
+  { text: "友链", icon: "link", link: "/friends/" },
   {
     text: "GitHub",
     icon: "mdi:github",
