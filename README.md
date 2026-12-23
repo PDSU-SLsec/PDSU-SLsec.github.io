@@ -35,6 +35,7 @@ pnpm run docs:build
 
 | 目录 | 内容 |
 | --- | --- |
+| `src/freshman/` | 新生焚决：面向新生的入口地图，以及《一周速通 C 语言》系列 |
 | `src/ctf/` | CTF 分区：`about-lab.md`（实验室介绍）、`招新宣传.md`、`before-begin.md`、`first-step.md`、入门手册 `00-preface/` ~ `07-ai-security/`、`appendix/`、`writeup/`（Writeup 实战与出题笔记） |
 | `src/salon/` | 沙龙分区：每期技术沙龙的分享材料与复盘记录 |
 | `src/articles/` | 纸上得来：过程性记录、开发随记、经验文章 |

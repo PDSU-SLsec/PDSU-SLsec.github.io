@@ -3,6 +3,13 @@ import { sidebar } from "vuepress-theme-hope";
 export const zhSidebar = sidebar({
   "/": [
     {
+      text: "新生焚决",
+      icon: "mdi:school",
+      prefix: "freshman/",
+      link: "freshman/",
+      children: "structure",
+    },
+    {
       text: "SLsec · 实验室与 CTF",
       icon: "solar:hourglass-broken",
       prefix: "ctf/",

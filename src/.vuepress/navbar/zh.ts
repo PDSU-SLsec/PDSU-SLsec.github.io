@@ -2,6 +2,7 @@ import { navbar } from "vuepress-theme-hope";
 
 export const zhNavbar = navbar([
   "/",
+  { text: "新生焚决", icon: "mdi:school", link: "/freshman/" },
   {
     text: "实验室",
     icon: "solar:hourglass-broken",

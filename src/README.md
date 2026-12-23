@@ -13,10 +13,14 @@ bgImageStyle:
 heroText: 把好奇心，磨成一把剑。
 tagline: 'SLsec 是平顶山学院信息工程学院的网络安全实验室，专注于 <strong>CTF 竞赛训练、漏洞研究与安全工具开发</strong>。以赛促学，砺剑护盾，<em>攻防兼备</em>。'
 actions:
+  - text: 新生焚决
+    icon: mdi:school
+    link: ./freshman/
+    type: primary
+
   - text: 翻开手册
     icon: book
     link: ./ctf/
-    type: primary
 
   - text: 实验室介绍
     icon: solar:hourglass-broken
