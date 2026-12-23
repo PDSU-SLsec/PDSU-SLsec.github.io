@@ -1,232 +1,723 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flag Validator - 新手引导</title>
+    <title>Flag 验证器 · SLsec 实验室</title>
+    <meta name="description" content="SLsec 实验室新生挑战：提交你在《第一步……》中找到的第一个 Flag。">
+    <meta name="theme-color" content="#f5f4ed">
+    <link rel="icon" type="image/svg+xml" href="/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        /* 极客风格/终端风格 CSS */
+        /* ============================================================
+           SLsec · Claude-inspired warm design
+           Parchment canvas · Ivory surfaces · Terracotta accent
+           Serif headlines weight 500 · Sans UI · Ring shadows
+           ============================================================ */
+        :root {
+            --bg: #f5f4ed;
+            --bg-soft: #f0eee6;
+            --surface: #faf9f5;
+            --surface-2: #ffffff;
+            --sand: #e8e6dc;
+            --chip: #f0eee6;
+
+            --text: #141413;
+            --text-2: #5e5d59;
+            --text-3: #87867f;
+            --charcoal: #4d4c48;
+
+            --accent: #c96442;
+            --accent-2: #d97757;
+            --accent-strong: #b55536;
+            --accent-soft: #f7e9e2;
+            --accent-ink: #faf9f5;
+            --sage: #7c8b6f;
+            --sage-soft: #ecefe5;
+            --danger: #b53333;
+            --focus: #3898ec;
+
+            --line: #f0eee6;
+            --line-strong: #e8e6dc;
+            --ring: #d1cfc5;
+            --ring-deep: #c2c0b6;
+            --shadow-whisper: 0 4px 24px rgba(0, 0, 0, .05);
+            --shadow-ring: 0 0 0 1px var(--ring);
+            --shadow-card: 0 24px 64px rgba(20, 20, 19, .08), 0 4px 24px rgba(0, 0, 0, .04);
+
+            --font-display: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+            --font-body: 'Times New Roman', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif, system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+            --ease: cubic-bezier(.22, .61, .36, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #141413;
+            --bg-soft: #1f1e1c;
+            --surface: #1f1f1d;
+            --surface-2: #262623;
+            --sand: #30302e;
+            --chip: #292927;
+
+            --text: #faf9f5;
+            --text-2: #b0aea5;
+            --text-3: #87867f;
+            --charcoal: #d1cfc5;
+
+            --accent: #d97757;
+            --accent-2: #e08a6c;
+            --accent-strong: #e69074;
+            --accent-soft: rgba(201, 100, 66, .17);
+            --accent-ink: #faf9f5;
+            --sage: #9aad88;
+            --sage-soft: rgba(124, 139, 111, .18);
+            --danger: #e08a7a;
+
+            --line: #30302e;
+            --line-strong: #3d3d3a;
+            --ring: #4a4a46;
+            --ring-deep: #5a5a55;
+            --shadow-whisper: 0 4px 24px rgba(0, 0, 0, .28);
+            --shadow-card: 0 24px 64px rgba(0, 0, 0, .38), 0 4px 24px rgba(0, 0, 0, .22);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            color-scheme: light;
+            scroll-behavior: smooth;
+        }
+
+        [data-theme="dark"] { color-scheme: dark; }
+
         body {
-            background-color: #0d1117;
-            color: #c9d1d9;
-            font-family: 'Courier New', Courier, monospace;
+            position: relative;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
+            flex-direction: column;
+            min-height: 100vh;
             margin: 0;
-            overflow: hidden;
-        }
-        .container {
-            text-align: center;
-            background: #161b22;
-            padding: 40px;
-            border-radius: 8px;
-            border: 1px solid #30363d;
-            box-shadow: 0 0 20px rgba(88, 166, 255, 0.15);
-            width: 90%;
-            max-width: 500px;
-        }
-        h1 {
-            color: #58a6ff;
-            margin-bottom: 10px;
-        }
-        p.subtitle {
-            color: #8b949e;
-            font-size: 0.9em;
-            margin-bottom: 30px;
-        }
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        input {
-            padding: 12px;
-            width: 100%;
-            box-sizing: border-box;
-            background: #0d1117;
-            border: 1px solid #30363d;
-            color: #58a6ff;
-            font-family: inherit;
+            overflow-x: hidden;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
             font-size: 16px;
-            border-radius: 4px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-        input:focus {
-            border-color: #58a6ff;
-            box-shadow: 0 0 8px rgba(88, 166, 255, 0.3);
-        }
-        button {
-            margin-top: 20px;
-            padding: 12px 24px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            font-family: inherit;
-            font-weight: bold;
-            transition: all 0.3s;
-            width: 100%;
-        }
-        .btn-primary {
-            background: #238636;
-            color: white;
-            border: none;
-        }
-        .btn-primary:hover {
-            background: #2ea043;
-        }
-        
-        #result {
-            margin-top: 25px;
-            font-weight: bold;
-            font-size: 1.1em;
-            min-height: 25px;
-        }
-        .error { color: #f85149; }
-        
-        .back-link {
-            display: inline-block;
-            margin-top: 30px;
-            color: #8b949e;
-            text-decoration: none;
-            font-size: 0.9em;
-            transition: color 0.3s;
-        }
-        .back-link:hover {
-            color: #58a6ff;
-            text-decoration: underline;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color .4s ease, color .4s ease;
         }
 
-        /* 成功弹窗遮罩层 CSS */
-        .modal-overlay {
-            display: none;
+        /* 羊皮纸上的柔和有机色块与点阵 */
+        body::before {
+            content: '';
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(13, 17, 23, 0.9);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            backdrop-filter: blur(3px); /* 背景模糊效果 */
-        }
-        
-        /* 弹窗内容 CSS */
-        .modal-content {
-            background: #161b22;
-            padding: 35px 40px;
-            border: 1px solid #3fb950;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 0 40px rgba(63, 185, 80, 0.2);
-            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            max-width: 450px;
-            width: 90%;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(ellipse 46% 42% at 82% 10%, var(--accent-soft) 0%, transparent 70%),
+                radial-gradient(ellipse 44% 40% at 10% 90%, var(--sage-soft) 0%, transparent 72%),
+                var(--bg);
+            pointer-events: none;
         }
 
-        .modal-content h2 {
-            color: #3fb950;
-            margin-top: 0;
-            font-size: 1.8em;
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: radial-gradient(var(--line-strong) 1px, transparent 1.2px);
+            background-size: 26px 26px;
+            opacity: .7;
+            -webkit-mask-image: radial-gradient(ellipse 68% 66% at 50% 46%, #000 0%, transparent 78%);
+            mask-image: radial-gradient(ellipse 68% 66% at 50% 46%, #000 0%, transparent 78%);
+            pointer-events: none;
         }
 
-        .modal-content p {
-            color: #c9d1d9;
-            font-size: 1.05em;
-            margin-bottom: 20px;
+        ::selection {
+            background: rgba(201, 100, 66, .22);
+            color: var(--text);
         }
 
-        /* 校园网警告框 CSS */
-        .network-warning {
-            background: rgba(210, 153, 34, 0.1);
-            border: 1px solid rgba(210, 153, 34, 0.4);
+        :focus-visible {
+            outline: 2px solid var(--focus);
+            outline-offset: 3px;
             border-radius: 6px;
-            padding: 15px;
-            color: #e3b341;
-            font-size: 0.95em;
-            text-align: left;
-            line-height: 1.5;
-            margin-bottom: 25px;
         }
 
-        .network-warning strong {
-            color: #f2cc60;
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
         }
 
-        /* 弹窗按钮组 */
-        .modal-actions {
+        /* ---------- 顶栏 ---------- */
+        .topbar {
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 22px clamp(20px, 4vw, 40px);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--text);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-size: 1.28rem;
+            font-weight: 500;
+            letter-spacing: -.01em;
+            line-height: 1.1;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            flex: 0 0 auto;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #faf9f5;
+            box-shadow: 0 0 0 1px var(--accent);
+            transition: transform .65s var(--ease);
+        }
+
+        .brand:hover .brand-mark { transform: rotate(180deg); }
+
+        .brand-mark svg { width: 17px; height: 21px; }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
             gap: 12px;
         }
 
-        .btn-secondary {
-            background: transparent;
-            color: #8b949e;
-            border: 1px solid #30363d;
-            margin-top: 0;
-        }
-        .btn-secondary:hover {
-            background: #30363d;
-            color: #c9d1d9;
+        .crumb {
+            color: var(--text-3);
+            font-size: .8rem;
+            letter-spacing: .04em;
+            white-space: nowrap;
         }
 
-        /* 弹窗动画 */
+        .icon-btn {
+            display: inline-grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: var(--sand);
+            color: var(--charcoal);
+            box-shadow: 0 0 0 1px var(--ring);
+            cursor: pointer;
+            transition: background-color .22s ease, color .22s ease, box-shadow .22s ease, transform .22s ease;
+        }
+
+        .icon-btn:hover {
+            background: var(--line-strong);
+            color: var(--text);
+            box-shadow: 0 0 0 1px var(--ring-deep);
+            transform: translateY(-1px);
+        }
+
+        .icon-btn svg { width: 17px; height: 17px; }
+
+        .ico-moon { display: none; }
+
+        [data-theme="dark"] .ico-sun { display: none; }
+        [data-theme="dark"] .ico-moon { display: block; }
+
+        /* ---------- 主舞台 ---------- */
+        .stage {
+            display: flex;
+            flex: 1 1 auto;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: clamp(20px, 4vw, 48px) clamp(20px, 4vw, 40px) 24px;
+        }
+
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            padding: clamp(32px, 5vw, 52px);
+            border: 1px solid var(--line-strong);
+            border-radius: 32px;
+            background: var(--surface);
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            animation: riseIn .8s var(--ease) both;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: .72rem;
+            font-weight: 500;
+            line-height: 1.5;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 20px;
+            height: 1px;
+            flex: 0 0 auto;
+            background: currentColor;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            color: var(--text);
+            font-family: var(--font-display);
+            font-size: clamp(2.2rem, 5vw, 3.1rem);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -.018em;
+            text-wrap: balance;
+        }
+
+        .lead {
+            max-width: 30em;
+            margin: 0 auto 30px;
+            color: var(--text-2);
+            font-size: clamp(1rem, 1.6vw, 1.12rem);
+            line-height: 1.65;
+            text-wrap: pretty;
+        }
+
+        .lead em {
+            color: var(--accent);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* ---------- 表单 ---------- */
+        .flag-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .field-label {
+            padding-left: 4px;
+            color: var(--text-3);
+            font-family: var(--font-body);
+            font-size: .72rem;
+            font-weight: 500;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        #flagInput {
+            width: 100%;
+            padding: 16px 18px;
+            border: 1px solid var(--line-strong);
+            border-radius: 14px;
+            outline: none;
+            background: var(--surface-2);
+            color: var(--text);
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            line-height: 1.5;
+            box-shadow: inset 0 1px 2px rgba(20, 20, 19, .03);
+            transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+        }
+
+        #flagInput::placeholder {
+            color: var(--text-3);
+            opacity: .8;
+        }
+
+        #flagInput:hover {
+            border-color: var(--ring);
+        }
+
+        #flagInput:focus {
+            border-color: var(--focus);
+            box-shadow: 0 0 0 3px rgba(56, 152, 236, .16);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 13px 22px;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: .98rem;
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: .005em;
+            cursor: pointer;
+            transition: transform .22s var(--ease), background-color .22s ease, border-color .22s ease, box-shadow .22s ease, color .22s ease;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+        .btn:active { transform: translateY(0); }
+
+        .btn-primary {
+            margin-top: 6px;
+            background: var(--accent);
+            color: var(--accent-ink);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-strong);
+            box-shadow: 0 0 0 1px var(--accent-strong);
+        }
+
+        .btn-secondary {
+            border-color: var(--line-strong);
+            background: var(--surface-2);
+            color: var(--text);
+            box-shadow: 0 0 0 1px var(--line-strong);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--ring);
+            background: var(--sand);
+            box-shadow: 0 0 0 1px var(--ring);
+        }
+
+        .result {
+            min-height: 26px;
+            margin-top: 16px;
+            color: var(--text-2);
+            font-size: .95rem;
+            line-height: 1.5;
+        }
+
+        .result.error { color: var(--danger); }
+        .result.success { color: var(--sage); }
+
+        .card-foot {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line-strong);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-2);
+            font-size: .9rem;
+            text-decoration: none;
+            transition: color .2s ease, gap .3s var(--ease);
+        }
+
+        .back-link:hover {
+            gap: 10px;
+            color: var(--accent);
+        }
+
+        /* ---------- 页脚 ---------- */
+        .foot {
+            padding: 18px 20px 26px;
+            color: var(--text-3);
+            font-size: .8rem;
+            line-height: 1.6;
+            letter-spacing: .02em;
+            text-align: center;
+        }
+
+        /* ---------- 成功弹窗 ---------- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: rgba(20, 20, 19, .45);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+        }
+
+        .modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            padding: clamp(28px, 4vw, 40px);
+            border: 1px solid var(--line-strong);
+            border-radius: 28px;
+            background: var(--surface);
+            box-shadow: 0 32px 80px rgba(20, 20, 19, .24), var(--shadow-whisper);
+            text-align: center;
+            animation: popIn .45s var(--ease) both;
+        }
+
+        .success-mark {
+            display: inline-grid;
+            place-items: center;
+            width: 56px;
+            height: 56px;
+            margin-bottom: 14px;
+            border-radius: 50%;
+            background: var(--sage-soft);
+            color: var(--sage);
+            box-shadow: 0 0 0 1px color-mix(in srgb, var(--sage) 30%, transparent);
+        }
+
+        .success-mark svg { width: 26px; height: 26px; }
+
+        .modal-eyebrow {
+            margin-bottom: 10px;
+            color: var(--sage);
+        }
+
+        .modal-content h2 {
+            margin: 0 0 10px;
+            color: var(--text);
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3vw, 2.2rem);
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: -.015em;
+        }
+
+        .modal-content > p {
+            margin: 0 0 22px;
+            color: var(--text-2);
+            font-size: 1.02rem;
+            line-height: 1.65;
+        }
+
+        .network-warning {
+            margin-bottom: 24px;
+            padding: 16px 18px;
+            border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 14px 14px 0;
+            background: var(--accent-soft);
+            color: var(--text-2);
+            font-size: .92rem;
+            line-height: 1.65;
+            text-align: left;
+        }
+
+        .network-warning .warn-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            color: var(--accent);
+            font-family: var(--font-body);
+            font-size: .72rem;
+            font-weight: 600;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+
+        .network-warning p { margin: 0; }
+
+        .network-warning strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .network-warning code {
+            padding: 1px 6px;
+            border-radius: 6px;
+            background: var(--surface);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: .85em;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* ---------- 动画 ---------- */
+        @keyframes riseIn {
+            from { opacity: 0; transform: translateY(20px) scale(.985); filter: blur(4px); }
+            to { opacity: 1; transform: none; filter: none; }
+        }
+
         @keyframes popIn {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+            from { opacity: 0; transform: translateY(14px) scale(.96); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 600px) {
+            .topbar { padding-block: 16px; }
+            .crumb { display: none; }
+            .card { border-radius: 24px; }
+            .modal-content { border-radius: 22px; }
+            .brand { font-size: 1.16rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- 主容器 -->
-    <div class="container">
-        <h1>Flag 验证器</h1>
-        <p class="subtitle">欢迎来到 CTF 的世界！请输入你在教程中找到的 Flag</p>
-        
-        <div class="input-group">
-            <input type="text" id="flagInput" placeholder="输入格式：flag{...}" autocomplete="off" onkeypress="handleEnter(event)">
-            <button class="btn-primary" onclick="checkFlag()">验证 (Submit)</button>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="SLsec 实验室 · 回到首页">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 3.5h15M4.5 28.5h15" stroke-width="2.1"/>
+                    <path d="M6.8 3.5c0 7 4.7 9.2 5.2 12.5.5-3.3 5.2-5.5 5.2-12.5M6.8 28.5c0-7 4.7-9.2 5.2-12.5.5 3.3 5.2 5.5 5.2 12.5" stroke-width="1.9"/>
+                    <path d="M9.1 26.8h5.8c-.7-1.9-2.3-3-2.9-3.7-.6.7-2.2 1.8-2.9 3.7Z" fill="currentColor" stroke="none" opacity=".85"/>
+                </svg>
+            </span>
+            <span>SLsec 实验室</span>
+        </a>
+        <div class="topbar-right">
+            <span class="crumb">新生焚决 · 第一步</span>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="切换到深色模式">
+                <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4.2"/>
+                    <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>
+                </svg>
+                <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/>
+                </svg>
+            </button>
         </div>
+    </header>
 
-        <div id="result"></div>
+    <main class="stage">
+        <section class="card" aria-labelledby="pageTitle">
+            <span class="eyebrow">Newbie Challenge · 新手挑战</span>
+            <h1 id="pageTitle">Flag 验证器</h1>
+            <p class="lead">欢迎来到 CTF 的世界！请输入你在教程中找到的 <em>Flag</em>。</p>
 
-        <a href="/ctf/first-step.html" class="back-link">← 返回新手引导教程</a>
-    </div>
+            <div class="flag-form">
+                <label class="field-label" for="flagInput">Flag</label>
+                <input type="text" id="flagInput" placeholder="flag{...}" autocomplete="off" spellcheck="false" onkeypress="handleEnter(event)" autofocus>
+                <button type="button" class="btn btn-primary" onclick="checkFlag()">
+                    验证 Flag
+                    <span aria-hidden="true">→</span>
+                </button>
+            </div>
+
+            <div id="result" class="result" role="status" aria-live="polite"></div>
+
+            <div class="card-foot">
+                <a href="/ctf/first-step.html" class="back-link">← 返回新手引导教程</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">SLsec 实验室 · 平顶山学院信息工程学院</footer>
 
     <!-- 成功后的弹窗 -->
-    <div id="successModal" class="modal-overlay">
+    <div id="successModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="successTitle">
         <div class="modal-content">
-            <h2>🎉 破解成功！</h2>
+            <span class="success-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12.5l4.2 4.2L19 7"/>
+                </svg>
+            </span>
+            <span class="eyebrow modal-eyebrow">Challenge Cleared</span>
+            <h2 id="successTitle">破解成功！</h2>
             <p>太棒了！你已经成功迈出了 CTF 的第一步。<br>真正的战场已经为你准备好。</p>
-            
+
             <!-- 校园网提示框 -->
             <div class="network-warning">
-                <strong>⚠️ 网络环境确认：</strong><br>
-                实战靶场部署在校园内网 (172.16.173.140)。请确认您当前设备已连接至 <strong>PDSU 校园网</strong>（或已登录校园 VPN），否则将无法打开平台页面！
+                <span class="warn-title">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3.5 2.8 19.5h18.4L12 3.5Z"/>
+                        <path d="M12 9.5v4.5M12 16.6v.2"/>
+                    </svg>
+                    网络环境确认
+                </span>
+                <p>实战靶场部署在校园内网（<code>172.16.173.140</code>）。请确认当前设备已连接至 <strong>PDSU 校园网</strong>（或已登录校园 VPN），否则将无法打开平台页面！</p>
             </div>
 
             <!-- 按钮操作区 -->
             <div class="modal-actions">
-                <button class="btn-primary" onclick="goToPlatform()">我已连接校园网，进入靶场</button>
-                <button class="btn-secondary" onclick="closeModal()">暂不跳转，留在本页</button>
+                <button type="button" class="btn btn-primary" onclick="goToPlatform()">
+                    我已连接校园网，进入靶场
+                    <span aria-hidden="true">↗</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">暂不跳转，留在本页</button>
             </div>
         </div>
     </div>
 
     <script>
-        console.log("%cHello Hacker!", "color: #58a6ff; font-size: 30px; font-weight: bold;");
-        console.log("%c既然你打开了控制台，说明你已经具备了初步的 Hacker 思维！", "color: #3fb950; font-size: 14px;");
-        console.log("%c提示：纯前端验证是不安全的。仔细看看 checkFlag 函数里的神秘字符是什么编码？", "color: #8b949e; font-size: 12px;");
+        // ---------- 主题切换 ----------
+        (function () {
+            var root = document.documentElement;
+            var saved = null;
+            try { saved = localStorage.getItem('slsec-theme'); } catch (e) {}
+            if (saved === 'dark') {
+                root.dataset.theme = 'dark';
+            } else if (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                root.dataset.theme = 'dark';
+            }
+            var btn = document.getElementById('themeToggle');
+            function sync() {
+                btn.setAttribute('aria-label', root.dataset.theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+            }
+            sync();
+            btn.addEventListener('click', function () {
+                var dark = root.dataset.theme === 'dark';
+                if (dark) {
+                    root.dataset.theme = 'light';
+                } else {
+                    root.dataset.theme = 'dark';
+                }
+                try { localStorage.setItem('slsec-theme', dark ? 'light' : 'dark'); } catch (e) {}
+                sync();
+            });
+        })();
+
+        console.log("%cHello Hacker!", "color: #c96442; font-size: 30px; font-weight: bold; font-family: Georgia, serif;");
+        console.log("%c既然你打开了控制台，说明你已经具备了初步的 Hacker 思维！", "color: #7c8b6f; font-size: 14px;");
+        console.log("%c提示：纯前端验证是不安全的。仔细看看 checkFlag 函数里的神秘字符是什么编码？", "color: #87867f; font-size: 12px;");
 
         function checkFlag() {
             const input = document.getElementById('flagInput').value.trim();
             const resultDiv = document.getElementById('result');
 
             if (!input) {
-                resultDiv.textContent = "⚠️ 请先输入 Flag！";
-                resultDiv.className = "error";
+                resultDiv.textContent = "请先输入 Flag！";
+                resultDiv.className = "result error";
                 return;
             }
 
@@ -235,15 +726,16 @@
 
             try {
                 if (btoa(input) === encodedFlag) {
-                    resultDiv.textContent = ""; 
+                    resultDiv.textContent = "";
+                    resultDiv.className = "result";
                     showSuccessModal(); // 弹出确认框
                 } else {
-                    resultDiv.textContent = "❌ Flag 错误，请再试一次吧！";
-                    resultDiv.className = "error";
+                    resultDiv.textContent = "Flag 错误，请再试一次吧！";
+                    resultDiv.className = "result error";
                 }
             } catch (e) {
-                resultDiv.textContent = "❌ Flag 格式似乎不对哦，只能包含英文字符或数字！";
-                resultDiv.className = "error";
+                resultDiv.textContent = "Flag 格式似乎不对哦，只能包含英文字符或数字！";
+                resultDiv.className = "result error";
             }
         }
 
@@ -268,6 +760,18 @@
                 checkFlag();
             }
         }
+
+        // 点击遮罩或按 Esc 关闭弹窗
+        document.getElementById('successModal').addEventListener('click', function (event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
     </script>
 </body>
 </html>
