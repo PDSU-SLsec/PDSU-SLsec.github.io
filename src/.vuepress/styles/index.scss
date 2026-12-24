@@ -147,7 +147,20 @@
   --sl-shadow-whisper: 0 4px 24px rgb(0 0 0 / 28%);
   --sl-shadow-ring: 0 0 0 1px var(--sl-ring);
   --sl-paper-noise: var(--sl-paper-noise-dark);
-  --sl-text-shadow: 2px 2px 3px rgb(0 0 0 / 40%), 4px 5px 14px rgb(0 0 0 / 24%);
+  // 深色模式：顶部不发光，仅左右与下方泛出比文字更暗的暖灰微光
+  --sl-text-shadow:
+    -1px 1px 2px rgb(176 174 165 / 28%),
+    1px 1px 2px rgb(176 174 165 / 28%),
+    -2px 3px 5px rgb(176 174 165 / 20%),
+    2px 3px 5px rgb(176 174 165 / 20%),
+    0 5px 7px rgb(176 174 165 / 24%);
+  // 橙色文字对应橙色微光（亮度低于文字本身）
+  --sl-accent-shadow:
+    -1px 1px 2px rgb(217 119 87 / 34%),
+    1px 1px 2px rgb(217 119 87 / 34%),
+    -2px 3px 5px rgb(217 119 87 / 24%),
+    2px 3px 5px rgb(217 119 87 / 24%),
+    0 5px 7px rgb(217 119 87 / 28%);
 
   --vp-c-control: rgb(176 174 165 / 10%);
   --vp-c-control-hover: rgb(176 174 165 / 17%);
@@ -253,6 +266,20 @@ em strong {
 #app [vp-content] strong em,
 #app [vp-content] em strong {
   color: var(--sl-accent-text);
+}
+
+// 深色模式：橙色文字 / 链接 / 标签泛橙色微光
+[data-theme="dark"] #app em,
+[data-theme="dark"] #app [vp-content] a,
+[data-theme="dark"] #app .sl-eyebrow,
+[data-theme="dark"] #app .vp-feature-header::before,
+[data-theme="dark"] #app .vp-toc-link:hover,
+[data-theme="dark"] #app .vp-toc-link.active,
+[data-theme="dark"] #app .vp-sidebar-link.active,
+[data-theme="dark"] #app .sl-ticker-group i,
+[data-theme="dark"] #app .sl-cta-kicker,
+[data-theme="dark"] #app .vp-footer-wrapper a:hover {
+  text-shadow: var(--sl-accent-shadow);
 }
 
 // ============================================================
