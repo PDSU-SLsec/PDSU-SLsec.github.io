@@ -9,7 +9,7 @@
 // SLsec 实验室 · Anthropic Brand Styling
 // Main: Dark #141413 · Light #faf9f5 · Mid Gray #b0aea5 · Light Gray #e8e6dc
 // Accent: Orange #d97757 · Blue #6a9bcc · Green #788c5d
-// Headings: Poppins (Arial fallback) · Body: Lora (Georgia fallback)
+// Headings: Lora serif (Noto Serif SC / 宋体 fallback) · Body: Lora serif
 // ============================================================ */
 
 :root {
@@ -58,8 +58,8 @@
   --sl-shadow-whisper: 0 4px 24px rgb(0 0 0 / 5%);
   --sl-shadow-ring: 0 0 0 1px var(--sl-ring);
 
-  // ---- typography：Headings Poppins (Arial fallback) / Body Lora (Georgia fallback) ----
-  --sl-font-display: "Poppins", "Arial", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  // ---- typography：衬线体（Lora / Georgia 英文，中文回退思源宋体 / 宋体）----
+  --sl-font-display: "Lora", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
   --sl-font-body: "Lora", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
   --sl-font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
@@ -195,7 +195,7 @@ body {
   background: var(--sl-ring-deep);
 }
 
-// 全站标题：Poppins SemiBold（中文回退 Noto Sans SC / 苹方 / 雅黑）
+// 全站标题：衬线体 SemiBold（英文 Lora / 中文思源宋体 / 宋体）
 #app h1,
 #app h2,
 #app h3,

@@ -70,19 +70,10 @@ function addVariableNoto(pkgDirName, cssFile, fromFamily, toFamily) {
   css += "\n\n";
 }
 
-// 品牌标题：Poppins（Latin 子集；中文回退到系统黑体/Noto Sans SC）
-addStaticFont("@fontsource/poppins", "poppins", [400, 500, 600, 700], [400, 600]);
-
-// 品牌正文：Lora（Latin 子集；中文回退到系统宋体/Noto Serif SC）
+// 标题与正文：Lora（Latin 子集，衬线体）
 addStaticFont("@fontsource/lora", "lora", [400, 500, 600, 700], [400, 500, 600]);
 
-// 中文回退：Noto Sans SC Variable / Noto Serif SC Variable（按 unicode-range 分片）
-addVariableNoto(
-  "@fontsource-variable/noto-sans-sc",
-  "wght.css",
-  "Noto Sans SC Variable",
-  "Noto Sans SC",
-);
+// 中文衬线回退：Noto Serif SC Variable（按 unicode-range 分片）
 addVariableNoto(
   "@fontsource-variable/noto-serif-sc",
   "wght.css",

@@ -27,7 +27,7 @@ pnpm run docs:build
 
 > 不需要提交 `node_modules/`、`src/.vuepress/dist/`、`.cache/`、`.temp/`，这些已写入 `.gitignore`。
 >
-> 字体（Poppins / Lora / Noto Sans SC / Noto Serif SC）来自 `@fontsource` npm 包，由 `scripts/sync-fonts.mjs` 在 `docs:dev` / `docs:build` 前自动同步到 `src/.vuepress/public/fonts/`（已写入 `.gitignore`），运行时不依赖字体 CDN；执行 `pnpm install` 后即可离线构建。
+> 字体（Lora / Noto Serif SC）来自 `@fontsource` npm 包，由 `scripts/sync-fonts.mjs` 在 `docs:dev` / `docs:build` 前自动同步到 `src/.vuepress/public/fonts/`（已写入 `.gitignore`），运行时不依赖字体 CDN；执行 `pnpm install` 后即可离线构建。
 
 ---
 
