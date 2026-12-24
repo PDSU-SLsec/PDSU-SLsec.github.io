@@ -1,7 +1,7 @@
 ---
 title: 常驻服务管理
 icon: mdi:format-list-bulleted-square
-order: 8
+order: 9
 category:
   - 运维
 tag:

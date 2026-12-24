@@ -1,7 +1,7 @@
 ---
 title: labgw 路由器与签到平台
 icon: mdi:router-wireless
-order: 3
+order: 4
 category:
   - 运维
 tag:

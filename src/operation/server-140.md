@@ -128,6 +128,7 @@ ssh -v slsec true
 
 各服务的部署、更新和排障分别见：
 
+- [系统操作：更新、重启与维护](./system.md)
 - [Ret2Shell 与 k3s 升级排障](./ret2shell.md)
 - [labgw 路由器与签到平台](./labgw.md)
 - [STOCK GOD 部署与运维](./stockgod.md)

@@ -1,7 +1,7 @@
 ---
 title: HOC 部署与交付
 icon: mdi:currency-btc
-order: 5
+order: 6
 category:
   - 运维
 tag:

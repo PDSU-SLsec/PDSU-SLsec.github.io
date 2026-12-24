@@ -1,7 +1,7 @@
 ---
 title: STOCK GOD 部署与运维
 icon: mdi:chart-line
-order: 4
+order: 5
 category:
   - 运维
 tag:

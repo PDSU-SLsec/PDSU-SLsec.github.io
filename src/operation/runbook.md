@@ -1,7 +1,7 @@
 ---
 title: 值班排障速查
 icon: mdi:lifebuoy
-order: 9
+order: 10
 category:
   - 运维
 tag:
