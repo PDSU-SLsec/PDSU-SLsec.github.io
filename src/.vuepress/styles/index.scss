@@ -58,6 +58,15 @@
   --sl-shadow-whisper: 0 4px 24px rgb(0 0 0 / 5%);
   --sl-shadow-ring: 0 0 0 1px var(--sl-ring);
 
+  // ---- 纸张噪点质感（构建时静态生成的低透明度无缝纹理）----
+  --sl-paper-noise: url("/assets/bg/paper-noise.png");
+  --sl-paper-noise-dark: url("/assets/bg/paper-noise-dark.png");
+  // 纵向拉伸纹理，让颗粒呈现纸张纤维感
+  --sl-paper-noise-size: 180px 460px;
+
+  // ---- 淡墨文字阴影：朝右下方投射，给标题与粗体一点纸面浮起的层次 ----
+  --sl-text-shadow: 2px 2px 2px rgb(20 20 19 / 9%), 4px 5px 12px rgb(20 20 19 / 5%);
+
   // ---- typography：衬线体（Lora / Georgia 英文，中文回退思源宋体 / 宋体）----
   --sl-font-display: "Lora", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
   --sl-font-body: "Lora", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
@@ -137,6 +146,8 @@
   --sl-ring-deep: #5a5a55;
   --sl-shadow-whisper: 0 4px 24px rgb(0 0 0 / 28%);
   --sl-shadow-ring: 0 0 0 1px var(--sl-ring);
+  --sl-paper-noise: var(--sl-paper-noise-dark);
+  --sl-text-shadow: 2px 2px 3px rgb(0 0 0 / 40%), 4px 5px 14px rgb(0 0 0 / 24%);
 
   --vp-c-control: rgb(176 174 165 / 10%);
   --vp-c-control-hover: rgb(176 174 165 / 17%);
@@ -154,6 +165,8 @@ html {
 
 body {
   background-color: var(--sl-bg);
+  background-image: var(--sl-paper-noise);
+  background-size: var(--sl-paper-noise-size);
   color: var(--sl-text);
   font-family: var(--sl-font-body);
   font-size: 16px;
@@ -193,6 +206,24 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--sl-ring-deep);
+}
+
+// 标题与粗体：淡淡的纸面文字阴影
+#app h1,
+#app h2,
+#app h3,
+#app h4,
+#app h5,
+#app h6,
+#app strong,
+#app b,
+#app .vp-site-name,
+#app .vp-sidebar-header,
+#app .vp-catalog-main-title,
+#app .vp-catalog-title,
+#app .vp-card-title,
+#app .sl-salon-card h3 {
+  text-shadow: var(--sl-text-shadow);
 }
 
 // 全站标题：衬线体 SemiBold（英文 Lora / 中文思源宋体 / 宋体）
@@ -479,7 +510,9 @@ em strong {
 #app .vp-sidebar {
   padding-top: 1.25rem;
   border-inline-end: 1px solid var(--sl-line-strong);
-  background: var(--sl-bg);
+  background-color: var(--sl-bg);
+  background-image: var(--sl-paper-noise);
+  background-size: var(--sl-paper-noise-size);
   box-shadow: none;
 }
 
@@ -1314,7 +1347,9 @@ em strong {
 #app .vp-footer-wrapper {
   padding-block: 1.35rem;
   border-top: 1px solid var(--sl-line-strong);
-  background: var(--sl-bg);
+  background-color: var(--sl-bg);
+  background-image: var(--sl-paper-noise);
+  background-size: var(--sl-paper-noise-size);
   color: var(--sl-text-3);
   font-family: var(--sl-font-body);
   font-size: 0.82rem;
@@ -1340,7 +1375,9 @@ em strong {
 // 首页
 // ============================================================
 #app .vp-project-home {
-  background: var(--sl-bg);
+  background-color: var(--sl-bg);
+  background-image: var(--sl-paper-noise);
+  background-size: var(--sl-paper-noise-size);
 
   // ---------- Hero ----------
   > header.vp-hero-info-wrapper {
@@ -1349,6 +1386,9 @@ em strong {
     min-height: 0;
     padding: clamp(52px, 7vw, 88px) 0 clamp(40px, 5vw, 64px);
     overflow: hidden;
+    background-color: var(--sl-bg);
+    background-image: var(--sl-paper-noise);
+    background-size: var(--sl-paper-noise-size);
   }
 
   > header.vp-hero-info-wrapper .vp-hero-mask {
@@ -1527,22 +1567,30 @@ em strong {
 
   // 章节底色：羊皮纸 → 墨色 → 暖沙 → 羊皮纸
   > div:nth-of-type(1) {
-    background: var(--sl-bg);
+    background-color: var(--sl-bg);
+    background-image: var(--sl-paper-noise);
+    background-size: var(--sl-paper-noise-size);
   }
 
   > div:nth-of-type(2) {
     border-top: 1px solid #30302e;
     border-bottom: 1px solid #30302e;
-    background: #141413;
+    background-color: #141413;
+    background-image: var(--sl-paper-noise-dark);
+    background-size: var(--sl-paper-noise-size);
     color: #faf9f5;
   }
 
   > div:nth-of-type(3) {
-    background: var(--sl-bg-soft);
+    background-color: var(--sl-bg-soft);
+    background-image: var(--sl-paper-noise);
+    background-size: var(--sl-paper-noise-size);
   }
 
   > div:nth-of-type(4) {
-    background: var(--sl-bg);
+    background-color: var(--sl-bg);
+    background-image: var(--sl-paper-noise);
+    background-size: var(--sl-paper-noise-size);
   }
 
   // ---------- 通用章节排版 ----------
@@ -2048,7 +2096,9 @@ em strong {
 // 墨色章节在深色模式下降一档亮度，避免纯黑刺眼
 [data-theme="dark"] #app .vp-project-home > div:nth-of-type(2) {
   border-color: #3d3d3a;
-  background: #30302e;
+  background-color: #30302e;
+  background-image: var(--sl-paper-noise-dark);
+  background-size: var(--sl-paper-noise-size);
 
   .vp-highlight-item-wrapper,
   .vp-feature-item {
@@ -2115,7 +2165,9 @@ em strong {
   max-width: none;
   margin: 0;
   padding: clamp(56px, 7vw, 88px) var(--sl-pad);
-  background: #141413;
+  background-color: #141413;
+  background-image: var(--sl-paper-noise-dark);
+  background-size: var(--sl-paper-noise-size);
   color: #faf9f5;
   text-align: center;
 }
@@ -2200,7 +2252,9 @@ em strong {
 }
 
 [data-theme="dark"] #app .vp-project-home .sl-cta {
-  background: #1f1e1c;
+  background-color: #1f1e1c;
+  background-image: var(--sl-paper-noise-dark);
+  background-size: var(--sl-paper-noise-size);
 }
 
 #app .vp-project-home .sl-cta + * {

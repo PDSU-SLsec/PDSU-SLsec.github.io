@@ -9,7 +9,7 @@
       <stop offset="1" stop-color="#f5f4ed" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1600" height="1000" fill="#f5f4ed"/>
+  
   <rect width="1600" height="1000" fill="url(#glow)"/>
   <rect width="1600" height="1000" fill="url(#olive)"/>
 

@@ -9,7 +9,7 @@
       <stop offset="1" stop-color="#141413" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1600" height="1000" fill="#141413"/>
+  
   <rect width="1600" height="1000" fill="url(#warm)"/>
   <rect width="1600" height="1000" fill="url(#moss)"/>
 

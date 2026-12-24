@@ -54,6 +54,8 @@
             --shadow-whisper: 0 4px 24px rgba(0, 0, 0, .05);
             --shadow-ring: 0 0 0 1px var(--ring);
             --shadow-card: 0 24px 64px rgba(20, 20, 19, .08), 0 4px 24px rgba(0, 0, 0, .04);
+            --paper-noise: url('/assets/bg/paper-noise.png');
+            --text-shadow: 2px 2px 2px rgba(20, 20, 19, .09), 4px 5px 12px rgba(20, 20, 19, .05);
 
             --font-display: 'Lora', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
             --font-body: 'Lora', 'Georgia', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
@@ -97,6 +99,8 @@
             --ring-deep: #5a5a55;
             --shadow-whisper: 0 4px 24px rgba(0, 0, 0, .28);
             --shadow-card: 0 24px 64px rgba(0, 0, 0, .38), 0 4px 24px rgba(0, 0, 0, .22);
+            --paper-noise: url('/assets/bg/paper-noise-dark.png');
+            --text-shadow: 2px 2px 3px rgba(0, 0, 0, .40), 4px 5px 14px rgba(0, 0, 0, .24);
         }
 
         *, *::before, *::after { box-sizing: border-box; }
@@ -131,11 +135,14 @@
             position: fixed;
             inset: 0;
             z-index: -2;
-            background:
+            background-color: var(--bg);
+            background-image:
+                var(--paper-noise),
                 radial-gradient(ellipse 46% 42% at 82% 10%, var(--accent-soft) 0%, transparent 70%),
                 radial-gradient(ellipse 34% 30% at 10% 12%, var(--blue-soft) 0%, transparent 72%),
-                radial-gradient(ellipse 44% 40% at 10% 90%, var(--green-soft) 0%, transparent 72%),
-                var(--bg);
+                radial-gradient(ellipse 44% 40% at 10% 90%, var(--green-soft) 0%, transparent 72%);
+            background-size: 180px 460px, auto, auto, auto;
+            background-repeat: repeat, no-repeat, no-repeat, no-repeat;
             pointer-events: none;
         }
 
@@ -161,6 +168,16 @@
             outline: 2px solid var(--focus);
             outline-offset: 3px;
             border-radius: 6px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        strong,
+        b,
+        .brand {
+            text-shadow: var(--text-shadow);
         }
 
         .sr-only {
