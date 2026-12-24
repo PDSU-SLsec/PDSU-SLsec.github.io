@@ -152,43 +152,43 @@
   --sl-paper-noise: var(--sl-paper-noise-dark);
   // 深色模式：顶部不发光，仅左右与下方泛出比文字更暗的暖灰微光
   --sl-text-shadow:
-    -1px 2px 2px rgb(176 174 165 / 13%),
-    1px 2px 2px rgb(176 174 165 / 13%),
-    -2px 4px 4px rgb(176 174 165 / 9%),
-    2px 4px 4px rgb(176 174 165 / 9%),
-    0 7px 6px rgb(176 174 165 / 11%);
+    -1px 1px 1px rgb(176 174 165 / 8%),
+    1px 1px 1px rgb(176 174 165 / 8%),
+    -1px 2px 2px rgb(176 174 165 / 6%),
+    1px 2px 2px rgb(176 174 165 / 6%),
+    0 3px 3px rgb(176 174 165 / 7%);
   // 橙色文字对应暗橙色微光（亮度低于文字本身，避免糊字）
   --sl-accent-shadow:
-    -1px 2px 2px rgb(201 100 66 / 17%),
-    1px 2px 2px rgb(201 100 66 / 17%),
-    -2px 4px 4px rgb(201 100 66 / 12%),
-    2px 4px 4px rgb(201 100 66 / 12%),
-    0 7px 6px rgb(201 100 66 / 14%);
+    -1px 1px 1px rgb(201 100 66 / 10%),
+    1px 1px 1px rgb(201 100 66 / 10%),
+    -1px 2px 2px rgb(201 100 66 / 8%),
+    1px 2px 2px rgb(201 100 66 / 8%),
+    0 3px 3px rgb(201 100 66 / 9%);
   // 图标发光：默认暖灰，强调色图标按橙 / 蓝 / 绿匹配微光
   --sl-icon-filter:
-    drop-shadow(-1px 2px 2px rgb(176 174 165 / 13%))
-    drop-shadow(1px 2px 2px rgb(176 174 165 / 13%))
-    drop-shadow(-2px 4px 4px rgb(176 174 165 / 9%))
-    drop-shadow(2px 4px 4px rgb(176 174 165 / 9%))
-    drop-shadow(0 7px 6px rgb(176 174 165 / 11%));
+    drop-shadow(-1px 1px 1px rgb(176 174 165 / 8%))
+    drop-shadow(1px 1px 1px rgb(176 174 165 / 8%))
+    drop-shadow(-1px 2px 2px rgb(176 174 165 / 6%))
+    drop-shadow(1px 2px 2px rgb(176 174 165 / 6%))
+    drop-shadow(0 3px 3px rgb(176 174 165 / 7%));
   --sl-icon-accent-glow:
-    drop-shadow(-1px 2px 2px rgb(201 100 66 / 17%))
-    drop-shadow(1px 2px 2px rgb(201 100 66 / 17%))
-    drop-shadow(-2px 4px 4px rgb(201 100 66 / 12%))
-    drop-shadow(2px 4px 4px rgb(201 100 66 / 12%))
-    drop-shadow(0 7px 6px rgb(201 100 66 / 14%));
+    drop-shadow(-1px 1px 1px rgb(201 100 66 / 10%))
+    drop-shadow(1px 1px 1px rgb(201 100 66 / 10%))
+    drop-shadow(-1px 2px 2px rgb(201 100 66 / 8%))
+    drop-shadow(1px 2px 2px rgb(201 100 66 / 8%))
+    drop-shadow(0 3px 3px rgb(201 100 66 / 9%));
   --sl-icon-blue-glow:
-    drop-shadow(-1px 2px 2px rgb(106 155 204 / 18%))
-    drop-shadow(1px 2px 2px rgb(106 155 204 / 18%))
-    drop-shadow(-2px 4px 4px rgb(106 155 204 / 12%))
-    drop-shadow(2px 4px 4px rgb(106 155 204 / 12%))
-    drop-shadow(0 7px 6px rgb(106 155 204 / 14%));
+    drop-shadow(-1px 1px 1px rgb(106 155 204 / 10%))
+    drop-shadow(1px 1px 1px rgb(106 155 204 / 10%))
+    drop-shadow(-1px 2px 2px rgb(106 155 204 / 8%))
+    drop-shadow(1px 2px 2px rgb(106 155 204 / 8%))
+    drop-shadow(0 3px 3px rgb(106 155 204 / 9%));
   --sl-icon-green-glow:
-    drop-shadow(-1px 2px 2px rgb(120 140 93 / 18%))
-    drop-shadow(1px 2px 2px rgb(120 140 93 / 18%))
-    drop-shadow(-2px 4px 4px rgb(120 140 93 / 12%))
-    drop-shadow(2px 4px 4px rgb(120 140 93 / 12%))
-    drop-shadow(0 7px 6px rgb(120 140 93 / 14%));
+    drop-shadow(-1px 1px 1px rgb(120 140 93 / 10%))
+    drop-shadow(1px 1px 1px rgb(120 140 93 / 10%))
+    drop-shadow(-1px 2px 2px rgb(120 140 93 / 8%))
+    drop-shadow(1px 2px 2px rgb(120 140 93 / 8%))
+    drop-shadow(0 3px 3px rgb(120 140 93 / 9%));
 
   --vp-c-control: rgb(176 174 165 / 10%);
   --vp-c-control-hover: rgb(176 174 165 / 17%);
