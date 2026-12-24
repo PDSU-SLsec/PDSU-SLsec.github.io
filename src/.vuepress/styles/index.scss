@@ -213,6 +213,17 @@ em {
   font-style: italic;
 }
 
+// 粗斜体：强调中的强调（Lora / Noto Serif SC 700 Italic）
+strong em,
+em strong {
+  font-weight: 700;
+}
+
+#app [vp-content] strong em,
+#app [vp-content] em strong {
+  color: var(--sl-accent-text);
+}
+
 // ============================================================
 // Navbar
 // ============================================================
@@ -484,6 +495,7 @@ em {
 #app .vp-sidebar-group > .vp-sidebar-header {
   display: flex;
   align-items: center;
+  font-style: italic;
   box-sizing: border-box;
   width: calc(100% - 1rem);
   margin: 0 0.5rem 0.4rem;
@@ -797,6 +809,7 @@ em {
 
 #app [vp-content] blockquote {
   margin: 1.6rem 0;
+  font-style: italic;
   padding: 1.05rem 1.4rem;
   border-inline-start: 3px solid var(--sl-accent);
   border-radius: 0 14px 14px 0;
@@ -880,7 +893,8 @@ em {
   color: var(--sl-text);
   font-family: var(--sl-font-display);
   font-size: 0.96rem;
-  font-weight: 500;
+  font-style: italic;
+  font-weight: 600;
 }
 
 #app [vp-content] tr:nth-child(2n) td {
@@ -1238,6 +1252,7 @@ em {
   color: var(--sl-text-3);
   font-family: var(--sl-font-body);
   font-size: 0.7rem !important;
+  font-style: italic;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1310,6 +1325,7 @@ em {
 
 #app .vp-footer-wrapper a {
   color: var(--sl-text-2);
+  font-style: italic;
 }
 
 #app .vp-footer-wrapper a:hover {
@@ -1413,7 +1429,7 @@ em {
   #main-description em {
     color: var(--sl-accent-text);
     font-style: italic;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .vp-hero-actions {
@@ -1614,7 +1630,7 @@ em {
     color: var(--sl-accent-text);
     font-family: var(--sl-font-body);
     font-size: 0.7rem;
-    font-style: normal;
+    font-style: italic;
     font-weight: 500;
     line-height: 1.5;
     letter-spacing: 0.1em;
@@ -1664,7 +1680,7 @@ em {
     color: var(--sl-accent-text);
     font-family: var(--sl-font-body);
     font-size: 0.7rem;
-    font-style: normal;
+    font-style: italic;
     font-weight: 500;
     line-height: 1.5;
     letter-spacing: 0.1em;
@@ -2079,6 +2095,7 @@ em {
   color: var(--sl-text-2);
   font-family: var(--sl-font-body);
   font-size: 0.74rem;
+  font-style: italic;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.13em;
@@ -2109,6 +2126,7 @@ em {
   color: #d97757;
   font-family: var(--sl-font-body);
   font-size: 0.7rem;
+  font-style: italic;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;

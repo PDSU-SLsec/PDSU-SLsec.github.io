@@ -163,7 +163,7 @@ footer: 使用 <a href="https://theme-hope.vuejs.press/zh/" target="_blank">VueP
 <section class="sl-cta">
   <span class="sl-cta-kicker">Start here</span>
   <h2>准备好翻开这本手册了吗？</h2>
-  <p>从「在第一步之前」开始，先学会如何提问与自学，再一步步走进 CTF 的世界。</p>
+  <p>从「在第一步之前」开始，先学会<em>如何提问与自学</em>，再一步步走进 CTF 的世界。</p>
   <div class="sl-cta-actions">
     <a class="sl-cta-btn is-primary" href="./ctf/">翻开手册 <span aria-hidden="true">↗</span></a>
     <a class="sl-cta-btn" href="./ctf/about-lab.html">了解实验室</a>

@@ -71,7 +71,7 @@ function addVariableNoto(pkgDirName, cssFile, fromFamily, toFamily) {
 }
 
 // 标题与正文：Lora（Latin 子集，衬线体）
-addStaticFont("@fontsource/lora", "lora", [400, 500, 600, 700], [400, 500, 600]);
+addStaticFont("@fontsource/lora", "lora", [400, 500, 600, 700], [400, 500, 600, 700]);
 
 // 中文衬线回退：Noto Serif SC Variable（按 unicode-range 分片）
 addVariableNoto(
