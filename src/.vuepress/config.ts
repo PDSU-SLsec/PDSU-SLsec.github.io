@@ -17,18 +17,8 @@ export default defineUserConfig({
   head: [
     ["link", { rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
     ["meta", { name: "theme-color", content: "#faf9f5" }],
-    ["link", { rel: "preconnect", href: "https://fonts.googleapis.com" }],
-    [
-      "link",
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous" },
-    ],
-    [
-      "link",
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap",
-      },
-    ],
+    // 字体由 scripts/sync-fonts.mjs 从 npm 字体包复制到 public/fonts，构建时随站点一起打包
+    ["link", { rel: "stylesheet", href: "/fonts/fonts.css" }],
   ],
 
   theme,
