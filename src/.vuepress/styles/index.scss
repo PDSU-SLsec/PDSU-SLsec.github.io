@@ -149,18 +149,18 @@
   --sl-paper-noise: var(--sl-paper-noise-dark);
   // 深色模式：顶部不发光，仅左右与下方泛出比文字更暗的暖灰微光
   --sl-text-shadow:
-    -1px 1px 2px rgb(176 174 165 / 28%),
-    1px 1px 2px rgb(176 174 165 / 28%),
-    -2px 3px 5px rgb(176 174 165 / 20%),
-    2px 3px 5px rgb(176 174 165 / 20%),
-    0 5px 7px rgb(176 174 165 / 24%);
-  // 橙色文字对应橙色微光（亮度低于文字本身）
+    -1px 2px 2px rgb(176 174 165 / 13%),
+    1px 2px 2px rgb(176 174 165 / 13%),
+    -2px 4px 4px rgb(176 174 165 / 9%),
+    2px 4px 4px rgb(176 174 165 / 9%),
+    0 7px 6px rgb(176 174 165 / 11%);
+  // 橙色文字对应暗橙色微光（亮度低于文字本身，避免糊字）
   --sl-accent-shadow:
-    -1px 1px 2px rgb(217 119 87 / 34%),
-    1px 1px 2px rgb(217 119 87 / 34%),
-    -2px 3px 5px rgb(217 119 87 / 24%),
-    2px 3px 5px rgb(217 119 87 / 24%),
-    0 5px 7px rgb(217 119 87 / 28%);
+    -1px 2px 2px rgb(201 100 66 / 17%),
+    1px 2px 2px rgb(201 100 66 / 17%),
+    -2px 4px 4px rgb(201 100 66 / 12%),
+    2px 4px 4px rgb(201 100 66 / 12%),
+    0 7px 6px rgb(201 100 66 / 14%);
 
   --vp-c-control: rgb(176 174 165 / 10%);
   --vp-c-control-hover: rgb(176 174 165 / 17%);
