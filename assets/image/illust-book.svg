@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
   <path d="M38 150c-10-62 30-112 92-122 58-9 118 12 148 62 30 48 10 112-48 134-64 24-142 12-176-32-8-10-14-26-16-42z" fill="#f0ead9"/>
-  <path d="M52 70c34-34 88-46 136-32" stroke="#6b7d5c" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10" opacity=".6"/>
-  <circle cx="268" cy="72" r="6" fill="#c96442" opacity=".55"/>
-  <circle cx="38" cy="196" r="4" fill="#6b7d5c" opacity=".6"/>
+  <path d="M52 70c34-34 88-46 136-32" stroke="#788c5d" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10" opacity=".6"/>
+  <circle cx="268" cy="72" r="6" fill="#6a9bcc" opacity=".55"/>
+  <circle cx="38" cy="196" r="4" fill="#788c5d" opacity=".6"/>
   <!-- 书页 -->
   <path d="M160 196c-30-15-62-16-98-8V92c36-8 68-7 98 8z" fill="#fffdf8" stroke="#30302e" stroke-width="4.5" stroke-linejoin="round"/>
   <path d="M160 196c30-15 62-16 98-8V92c-36-8-68-7-98 8z" fill="#faf9f5" stroke="#30302e" stroke-width="4.5" stroke-linejoin="round"/>
@@ -10,8 +10,8 @@
   <!-- 左页文字线 -->
   <path d="M82 118c18-3 36-3 54 2M82 140c20-3 40-3 58 2M82 162c14-2 28-2 42 1" stroke="#87867f" stroke-width="3.5" stroke-linecap="round"/>
   <!-- 右页小旗 -->
-  <path d="M198 126v46" stroke="#c96442" stroke-width="5" stroke-linecap="round"/>
-  <path d="M198 128c18-10 34-6 46-2-10 10-10 18 0 28-16-2-32-4-46 2z" fill="#d97757" stroke="#c96442" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M198 126v46" stroke="#d97757" stroke-width="5" stroke-linecap="round"/>
+  <path d="M198 128c18-10 34-6 46-2-10 10-10 18 0 28-16-2-32-4-46 2z" fill="#d97757" stroke="#d97757" stroke-width="3" stroke-linejoin="round"/>
   <path d="M184 176c26-4 50-4 70 2" stroke="#87867f" stroke-width="3.5" stroke-linecap="round"/>
   <!-- 底部阴影线 -->
   <path d="M70 214c56 10 120 10 180-2" stroke="#30302e" stroke-width="3.5" stroke-linecap="round" opacity=".28"/>

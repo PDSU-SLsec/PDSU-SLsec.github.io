@@ -9,33 +9,42 @@
     <link rel="icon" type="image/svg+xml" href="/logo.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         /* ============================================================
-           SLsec · Claude-inspired warm design
-           Parchment canvas · Ivory surfaces · Terracotta accent
-           Serif headlines weight 500 · Sans UI · Ring shadows
+           SLsec · Anthropic Brand Styling
+           Dark #141413 · Light #faf9f5 · Mid Gray #b0aea5 · Light Gray #e8e6dc
+           Accent: Orange #d97757 · Blue #6a9bcc · Green #788c5d
+           Headings: Poppins (Arial fallback) · Body: Lora (Georgia fallback)
            ============================================================ */
         :root {
-            --bg: #f5f4ed;
-            --bg-soft: #f0eee6;
-            --surface: #faf9f5;
-            --surface-2: #ffffff;
+            --bg: #faf9f5;
+            --bg-soft: #f5f4ed;
+            --surface: #ffffff;
+            --surface-2: #f5f4ed;
             --sand: #e8e6dc;
-            --chip: #f0eee6;
+            --chip: #e8e6dc;
 
             --text: #141413;
             --text-2: #5e5d59;
             --text-3: #87867f;
-            --charcoal: #4d4c48;
+            --mid-gray: #b0aea5;
+            --light-gray: #e8e6dc;
+            --charcoal: #30302e;
 
-            --accent: #c96442;
-            --accent-2: #d97757;
+            --accent: #d97757;
+            --accent-2: #6a9bcc;
             --accent-strong: #b55536;
+            --accent-hover: #c46345;
             --accent-soft: #f7e9e2;
-            --accent-ink: #faf9f5;
-            --sage: #7c8b6f;
-            --sage-soft: #ecefe5;
+            --accent-ink: #141413;
+            --blue: #6a9bcc;
+            --blue-soft: #e9f1f8;
+            --green: #788c5d;
+            --green-soft: #edf1e6;
+            --green-text: #5f7349;
+            --sage: #788c5d;
+            --sage-soft: #edf1e6;
             --danger: #b53333;
             --focus: #3898ec;
 
@@ -47,8 +56,8 @@
             --shadow-ring: 0 0 0 1px var(--ring);
             --shadow-card: 0 24px 64px rgba(20, 20, 19, .08), 0 4px 24px rgba(0, 0, 0, .04);
 
-            --font-display: 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
-            --font-body: 'Times New Roman', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif, system-ui, sans-serif;
+            --font-display: 'Poppins', 'Arial', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            --font-body: 'Lora', 'Georgia', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
             --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
             --ease: cubic-bezier(.22, .61, .36, 1);
         }
@@ -56,23 +65,31 @@
         [data-theme="dark"] {
             --bg: #141413;
             --bg-soft: #1f1e1c;
-            --surface: #1f1f1d;
-            --surface-2: #262623;
+            --surface: #30302e;
+            --surface-2: #383835;
             --sand: #30302e;
             --chip: #292927;
 
             --text: #faf9f5;
             --text-2: #b0aea5;
             --text-3: #87867f;
+            --mid-gray: #b0aea5;
+            --light-gray: #e8e6dc;
             --charcoal: #d1cfc5;
 
-            --accent: #d97757;
-            --accent-2: #e08a6c;
-            --accent-strong: #e69074;
-            --accent-soft: rgba(201, 100, 66, .17);
-            --accent-ink: #faf9f5;
-            --sage: #9aad88;
-            --sage-soft: rgba(124, 139, 111, .18);
+            --accent: #e08a6b;
+            --accent-2: #8fb7da;
+            --accent-strong: #f0a184;
+            --accent-hover: #f0a184;
+            --accent-soft: rgba(217, 119, 87, .17);
+            --accent-ink: #141413;
+            --blue: #8fb7da;
+            --blue-soft: rgba(106, 155, 204, .18);
+            --green: #9cb089;
+            --green-soft: rgba(120, 140, 93, .20);
+            --green-text: #9cb089;
+            --sage: #9cb089;
+            --sage-soft: rgba(120, 140, 93, .20);
             --danger: #e08a7a;
 
             --line: #30302e;
@@ -117,7 +134,8 @@
             z-index: -2;
             background:
                 radial-gradient(ellipse 46% 42% at 82% 10%, var(--accent-soft) 0%, transparent 70%),
-                radial-gradient(ellipse 44% 40% at 10% 90%, var(--sage-soft) 0%, transparent 72%),
+                radial-gradient(ellipse 34% 30% at 10% 12%, var(--blue-soft) 0%, transparent 72%),
+                radial-gradient(ellipse 44% 40% at 10% 90%, var(--green-soft) 0%, transparent 72%),
                 var(--bg);
             pointer-events: none;
         }
@@ -178,7 +196,7 @@
             text-decoration: none;
             font-family: var(--font-display);
             font-size: 1.28rem;
-            font-weight: 500;
+            font-weight: 600;
             letter-spacing: -.01em;
             line-height: 1.1;
         }
@@ -271,7 +289,7 @@
             align-items: center;
             gap: 10px;
             margin-bottom: 18px;
-            color: var(--accent);
+            color: var(--accent-strong);
             font-family: var(--font-body);
             font-size: .72rem;
             font-weight: 500;
@@ -293,7 +311,7 @@
             color: var(--text);
             font-family: var(--font-display);
             font-size: clamp(2.2rem, 5vw, 3.1rem);
-            font-weight: 500;
+            font-weight: 600;
             line-height: 1.15;
             letter-spacing: -.018em;
             text-wrap: balance;
@@ -309,7 +327,7 @@
         }
 
         .lead em {
-            color: var(--accent);
+            color: var(--accent-strong);
             font-style: italic;
             font-weight: 500;
         }
@@ -390,8 +408,8 @@
         }
 
         .btn-primary:hover {
-            background: var(--accent-strong);
-            box-shadow: 0 0 0 1px var(--accent-strong);
+            background: var(--accent-hover);
+            box-shadow: 0 0 0 1px var(--accent-hover);
         }
 
         .btn-secondary {
@@ -416,7 +434,7 @@
         }
 
         .result.error { color: var(--danger); }
-        .result.success { color: var(--sage); }
+        .result.success { color: var(--green-text); }
 
         .card-foot {
             margin-top: 24px;
@@ -436,7 +454,7 @@
 
         .back-link:hover {
             gap: 10px;
-            color: var(--accent);
+            color: var(--accent-strong);
         }
 
         /* ---------- 页脚 ---------- */
@@ -494,7 +512,7 @@
 
         .modal-eyebrow {
             margin-bottom: 10px;
-            color: var(--sage);
+            color: var(--green-text);
         }
 
         .modal-content h2 {
@@ -502,7 +520,7 @@
             color: var(--text);
             font-family: var(--font-display);
             font-size: clamp(1.8rem, 3vw, 2.2rem);
-            font-weight: 500;
+            font-weight: 600;
             line-height: 1.2;
             letter-spacing: -.015em;
         }
@@ -532,7 +550,7 @@
             align-items: center;
             gap: 8px;
             margin-bottom: 4px;
-            color: var(--accent);
+            color: var(--accent-strong);
             font-family: var(--font-body);
             font-size: .72rem;
             font-weight: 600;
@@ -551,7 +569,7 @@
             padding: 1px 6px;
             border-radius: 6px;
             background: var(--surface);
-            color: var(--accent);
+            color: var(--accent-strong);
             font-family: var(--font-mono);
             font-size: .85em;
         }
