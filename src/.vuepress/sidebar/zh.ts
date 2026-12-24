@@ -24,6 +24,13 @@ export const zhSidebar = sidebar({
       children: "structure",
     },
     {
+      text: "运维",
+      icon: "laptop-code",
+      prefix: "operation/",
+      link: "operation/",
+      children: "structure",
+    },
+    {
       text: "Wiki · CTF 速查",
       icon: "mdi:earth",
       prefix: "wiki/ctf/",

@@ -39,6 +39,7 @@ pnpm run docs:build
 | `src/ctf/` | CTF 分区：`about-lab.md`（实验室介绍）、`招新宣传.md`、`before-begin.md`、`first-step.md`、入门手册 `00-preface/` ~ `07-ai-security/`、`appendix/`、`writeup/`（Writeup 实战与出题笔记） |
 | `src/salon/` | 沙龙分区：每期技术沙龙的分享材料与复盘记录 |
 | `src/articles/` | 纸上得来：过程性记录、开发随记、经验文章 |
+| `src/operation/` | 运维：实验室服务器 `172.16.173.140` 的部署、排障与运维记录 |
 | `src/wiki/ctf/` | CTF 速查卡片（Web / Reverse / Pwn / Crypto / Misc 等） |
 | `src/slides/` | 幻灯片说明页；真正的静态 HTML 幻灯片放在 `src/.vuepress/public/slides/` |
 | `src/friends/README.md` | 友链 · 实验室成员页（成员博客导航） |

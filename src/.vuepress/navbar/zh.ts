@@ -53,6 +53,7 @@ export const zhNavbar = navbar([
   },
   "/salon/",
   "/articles/",
+  "/operation/",
   "/slides/",
   { text: "友链", icon: "link", link: "/friends/" },
   {
