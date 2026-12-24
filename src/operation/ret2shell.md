@@ -1,66 +1,128 @@
 ---
-title: Ret2Shell 平台与 k3s 数据迁移事故
+title: Ret2Shell 与 k3s 升级排障
 icon: mdi:kubernetes
 order: 2
 category:
-  - 运维指南
+  - 运维
 tag:
   - Kubernetes
   - Helm
   - PostgreSQL
-  - Ret2Shell
 ---
 
-实验室的 CTF 平台 Ret2Shell 跑在服务器上的 k3s 里，由 `ret2boot` 这个安装器负责引导和升级。2026 年 6 月 28 日凌晨的一次升级让平台看起来"数据全没了"，实际是 PostgreSQL 的数据目录在新旧 chart 之间换了位置。这次事故值得单独记下来。
+Ret2Shell 平台由 `ret2boot` 安装到 k3s，用 Helm 管理 `ret2shell` release。升级时最需要记住的一句话是：**PVC 还在，不代表数据还在原来的子目录里**。
 
-## 部署形态
+## 部署结构
 
-- `ret2boot` 把 Ret2Shell 安装到 **k3s** 上，再用 **Helm** 管理 `ret2shell` release。
-- 平台工作负载位于 `ret2shell-platform` 命名空间，至少包含：
-  - `ret2shell-platform-0`：平台主服务；
-  - `ret2shell-postgresql-0`：PostgreSQL，StatefulSet；
-  - `ret2shell-valkey-0`：缓存；
-  - `ret2shell-victoria-logs-0`：日志；
-  - `ret2shell-registry`：平台镜像仓库。
-- 所有持久卷都是本地 PV，宿主机目录在 `/srv/ret2shell/backend/storage/` 下，例如数据库卷 `database-pv1`、缓存卷 `cache-pv1`、日志卷 `logs-pv1`、镜像仓库卷 `registry-pv1`。
-- 平台入口是 `http://172.16.173.140/`。平时用 `ret2boot update` 升级，二进制和 Helm chart 缓存分别在 `~/.cache/ret2shell/ret2boot` 与 `/var/cache/ret2shell/ret2boot/charts`。
+| 组件 | 说明 |
+| --- | --- |
+| 命名空间 | `ret2shell-platform` |
+| 平台主服务 | Pod `ret2shell-platform-0` |
+| 数据库 | StatefulSet `ret2shell-postgresql-0` |
+| 缓存 | `ret2shell-valkey-0` |
+| 日志 | `ret2shell-victoria-logs-0` |
+| 镜像仓库 | `ret2shell-registry` |
+| 本地 PV 根目录 | `/srv/ret2shell/backend/storage/` |
+| 本地 PV 示例 | `database-pv1`、`cache-pv1`、`logs-pv1`、`registry-pv1` |
+| Helm chart 缓存 | `/var/cache/ret2shell/ret2boot/charts/ret2shell/` |
 
-## 事故经过
+平台入口是 `http://172.16.173.140/`。
 
-升级前平台是 `ret2shell-3.10.11`，执行 `ret2boot update` 升到 `ret2shell-3.11.2` 后，用户看到的是空的数据库，误以为数据被清掉了。
+## 升级前：先备份、再看路径
 
-排查时先确认了几件事：
-
-1. k8s 里的 PVC/PV 仍然绑定在 51 天前创建的本地卷上，**卷没有丢，也没有被重新分配**；
-2. 数据库卷 `database-pv1` 下同时出现了两个目录：旧的 `18/docker` 和升级后新建的 `data`；
-3. 3.11.2 的 StatefulSet 把 PVC 挂到 `/var/lib/postgresql`，并用 `PGDATA=/var/lib/postgresql/data` 启动；
-4. 旧版本的数据实际在 `18/docker`（约 66 MB），新版本在同一个 PV 里用 `data` 初始化了一个全新的空 PostgreSQL 集群。
-
-也就是说，数据还在磁盘上，只是新 chart 换了一个 `PGDATA` 路径，让 PostgreSQL 在同一个卷里"另起炉灶"。
-
-## 恢复步骤
-
-恢复过程做了三层备份，再回退：
+升级前在服务器上执行：
 
 ```bash
-# 1. 备份当前正在跑的数据库逻辑内容
-pg_dumpall > current-running-pg-dumpall.sql
+# 当前 Pod、PVC、PV 状态
+kubectl get pods -n ret2shell-platform
+kubectl get pvc,pv | grep ret2shell
 
-# 2. 打包整个 database-pv1 本地 PV
-tar -czf database-pv1.tar.gz /srv/ret2shell/backend/storage/database-pv1
-
-# 3. 导出 Helm 历史与当前 manifest，确认 revision
+# 记录当前 Helm 版本与 manifest
 helm history ret2shell -n ret2shell-platform
-helm get manifest ret2shell -n ret2shell-platform > helm-manifest-current.yaml
+helm get manifest ret2shell -n ret2shell-platform > /tmp/ret2shell-manifest-$(date +%F-%H%M).yaml
+
+# 逻辑备份数据库
+kubectl exec -n ret2shell-platform ret2shell-postgresql-0 -- \
+  sh -c 'pg_dumpall -U "$POSTGRES_USER"' > /tmp/ret2shell-dumpall-$(date +%F-%H%M).sql
+
+# 打包整个数据库 PV（路径以实际 PV 为准）
+sudo tar -czf /tmp/ret2shell-database-pv1-$(date +%F-%H%M).tar.gz \
+  /srv/ret2shell/backend/storage/database-pv1
 ```
 
-然后把旧集群目录 `18/docker` 的内容复制到新路径 `database-pv1/data`，让当前 Pod 能看到旧数据，再回到旧版本 `ret2shell-3.10.11`，数据恢复可见。备份文件留在 `/home/slsec/ret2shell-recovery-*` 目录中。
+升级前还要确认 GitHub 认证：
 
-最后再跑 `ret2boot update` 时又遇到另一个问题：升级流程要求调用 `gh auth token` 拉取 GitHub release 元数据，非交互环境下没有可用的 GitHub token，于是卡在拉取 release 信息，不是数据问题。升级需要管理员在服务器上先完成 `gh auth login`，或确保环境里能拿到 token，再交互执行。
+```bash
+gh auth status
+# 如果未登录，先 gh auth login
+ret2boot update
+```
 
-## 经验教训
+`ret2boot update` 需要通过 `gh auth token` 拉取 release 元数据；非交互 SSH 直接跑经常会卡在这里，不是数据或 k3s 的问题。
 
-- **PV 在 ≠ 数据在旧路径**：本地 PV 的 `hostPath` 目录没变，不代表新版本仍从同一个子目录读数据。升级前先对比新旧 chart 的挂载点和 `PGDATA`。
-- **PostgreSQL 遇到空目录会初始化新库**：不会报错提示"这里原来有库"，所以看起来像数据被清空，实际上只是换了目录。
-- **升级前固定做备份**：至少保留整个 PV 的 tar 包和一份逻辑 `pg_dumpall`，Helm manifest/history 也一并导出，方便定位路径差异。
-- **升级脚本可能依赖交互凭据**：`ret2boot update` 依赖 `gh auth token`，非交互运行前先确认认证状态。
+## 升级后：验收
+
+```bash
+kubectl get pods -n ret2shell-platform -o wide
+helm history ret2shell -n ret2shell-platform | tail -5
+kubectl logs -n ret2shell-platform ret2shell-platform-0 --tail=100 | tail -30
+curl -I http://127.0.0.1/
+```
+
+确认平台能打开、历史用户与数据都在、Pod 不是反复重启。升级完成后把新版本写入运维记录，并保留本次备份至少到下一轮升级稳定后。
+
+## 排障：升级后数据看起来"全没了"
+
+先别清库、别重装、别执行 `ret2boot update` 第二次，按下面顺序查。
+
+### 1. 先确认 PV 有没有丢
+
+```bash
+kubectl get pvc,pv | grep ret2shell
+kubectl get sts ret2shell-postgresql -n ret2shell-platform -o yaml | grep -A5 -E "volumeMounts|PGDATA"
+```
+
+如果 PVC 仍然 Bound 在旧 PV 上，通常数据没丢，只是新版本换了挂载路径。
+
+### 2. 看数据库 PV 下有几个数据目录
+
+```bash
+sudo find /srv/ret2shell/backend/storage/database-pv1 -maxdepth 3 \
+  \( -name PG_VERSION -o -name base -o -name global \) -printf '%p\n'
+```
+
+真实踩过的坑是：旧版本的 PostgreSQL 数据在 `database-pv1/18/docker`，新版本把 PVC 挂到 `/var/lib/postgresql` 且 `PGDATA=/var/lib/postgresql/data`，于是 PostgreSQL 在同一个 PV 里用 `data/` 初始化了一个全新空库。旧数据仍在 `18/docker`。
+
+### 3. 先备份现场，再恢复
+
+```bash
+# 逻辑导出当前新库（哪怕它是空的）
+kubectl exec -n ret2shell-platform ret2shell-postgresql-0 -- \
+  sh -c 'pg_dumpall -U "$POSTGRES_USER"' > /tmp/current-pg-dumpall.sql
+
+# 再备份一次整个 PV
+sudo tar -czf /tmp/database-pv1-before-fix.tar.gz \
+  /srv/ret2shell/backend/storage/database-pv1
+```
+
+然后根据现场情况二选一：
+
+- **回退 Helm**：确认旧 chart 版本（如 `ret2shell-3.10.11`）能兼容现有 PV 布局，执行 Helm 回滚；
+- **迁移数据目录**：把旧集群目录（如 `18/docker`）的内容复制到新版本期望的 `data/`，再重启 StatefulSet。
+
+无论哪一种，都先保留原始目录副本，不要把 `18/docker` 或 `data` 直接删掉。
+
+### 4. 恢复后验证
+
+```bash
+kubectl get pods -n ret2shell-platform
+kubectl logs -n ret2shell-platform ret2shell-platform-0 --tail=100
+```
+
+并用平台登录检查历史数据；旧的备份文件建议统一放在 `/home/slsec/ret2shell-recovery-<日期>/`，确认稳定后再按保留策略清理。
+
+## 常见问题
+
+- **`gh auth token` 报错**：没有 GitHub OAuth token，先在服务器上完成 `gh auth login`。
+- **`ret2boot update` 显示成功但容器起不来**：看 `kubectl describe pod` 与 `logs`，检查是不是镜像拉取、端口占用或挂载路径问题。
+- **想重置数据库**：不要用空库覆盖旧 PV；先确认已经不需要旧数据，再单独备份并记录操作。

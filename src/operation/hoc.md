@@ -1,9 +1,9 @@
 ---
-title: HACKER OF THE CRYPTO 靶场交付
+title: HOC 部署与交付
 icon: mdi:currency-btc
 order: 5
 category:
-  - 运维指南
+  - 运维
 tag:
   - Rust
   - PostgreSQL
@@ -11,64 +11,120 @@ tag:
   - Docker
 ---
 
-HACKER OF THE CRYPTO（HOC）是 2026 年 12 月 5 日至 6 日交付的另一个金融靶场，形态是"真实中心化虚拟币交易所"，和 STOCK GOD 是两个独立项目，最终部署在 `http://172.16.173.140:3000`。
+HOC（HACKER OF THE CRYPTO）是虚拟币交易所形态的隔离靶场，部署在 `http://172.16.173.140:3000`，服务器目录 `/home/slsec/hoc-exchange`。项目结构是前端 Nginx + Rust 后端 + PostgreSQL + Redis 四个容器，交付时要保证干净数据、无演示账号、内部服务不对校园网暴露。
 
-## 架构与端口
+## 容器与网络
 
-服务器目录：`/home/slsec/hoc-exchange`。Docker Compose 启动四个容器：
-
-| 容器 | 作用 | 端口/暴露方式 |
+| 容器 | 作用 | 监听 |
 | --- | --- | --- |
-| `hoc-frontend-1` | 前端静态站点 + Nginx 入口 | 宿主机 `0.0.0.0:3000->80/tcp` |
-| `hoc-backend-1` | Rust（Axum + Tokio）后端 API | 仅绑定 `127.0.0.1:${HOC_API_PORT}`，默认 8080 |
-| `hoc-db-1` | PostgreSQL | 仅绑定 `127.0.0.1:${HOC_DB_PORT}`，默认 5432 |
-| `hoc-redis-1` | Redis | 仅绑定 `127.0.0.1:${HOC_REDIS_PORT}`，默认 6379 |
+| `hoc-frontend-1` | 前端静态文件 + Nginx 入口 | 宿主机 `0.0.0.0:3000->80/tcp` |
+| `hoc-backend-1` | Axum + Tokio 后端 API | 仅 `127.0.0.1:${HOC_API_PORT}`，默认 8080 |
+| `hoc-db-1` | PostgreSQL | 仅 `127.0.0.1:${HOC_DB_PORT}`，默认 5432 |
+| `hoc-redis-1` | Redis | 仅 `127.0.0.1:${HOC_REDIS_PORT}`，默认 6379 |
 
-- `.env` 中的端口变量：`HOC_API_PORT=8080`、`HOC_WEB_PORT=3000`、`HOC_DB_PORT=5432`、`HOC_REDIS_PORT=6379`。
-- 数据库、Redis、后端都只监听本机回环地址，对外只暴露 Nginx 的 `3000` 端口。验收时检查健康接口 `GET http://172.16.173.140:3000/api/health`，返回 `{"status":"ok","db":true,"redis":true}`。
+`.env` 中端口变量：
 
-## 交付流程
-
-这个项目在 Windows 本地开发、用 Docker Desktop 构建镜像，再通过 tar 包传到服务器：
-
-```bash
-# 本地打包源码（排除 target、node_modules、dist、.git、日志、截图和 .env）
-tar -czf hoc-deliver-final.tar.gz --exclude=backend/target --exclude=frontend/node_modules \
-  --exclude=frontend/dist --exclude=.git --exclude=*.log --exclude=shot-*.png \
-  --exclude=./hoc-* --exclude=.env .
-
-scp hoc-deliver-final.tar.gz slsec@172.16.173.140:/home/slsec/
-ssh slsec@172.16.173.140 'tar -xzf /home/slsec/hoc-deliver-final.tar.gz -C /home/slsec/hoc-exchange'
-
-# 本地导出镜像、服务器加载（服务器拉镜像不稳定时的常用方式）
-docker save -o hoc-backend-final.tar hoc-backend:latest
-scp hoc-backend-final.tar slsec@172.16.173.140:/home/slsec/
-ssh slsec@172.16.173.140 'docker load -i /home/slsec/hoc-backend-final.tar'
+```dotenv
+HOC_API_PORT=8080
+HOC_WEB_PORT=3000
+HOC_DB_PORT=5432
+HOC_REDIS_PORT=6379
 ```
 
-部署后做了一轮完整的交付清理：
+数据库、Redis、后端只绑定回环地址，对外只通过前端 Nginx 的 3000 端口访问。健康检查返回：
 
-- 删除所有演示账号、演示社区代币与前端里的演示凭证；
-- 前端默认进入"注册账户"，账号只能由用户自己注册产生；
-- 系统做市账户标记为 `system`，不可登录，只用于提供盘口流动性；
-- 运营管理员密码交接前随机重置，不写入仓库或文档；
-- `docker compose down -v` 清掉旧数据后重新拉起，保证交付数据库为干净的 **Season 01 — Genesis** 种子：4 个系统用户（1 个运营 + 3 个 system 做市）、4 个市场、192 笔历史成交等；
-- 用 `grep` 扫描源码和构建产物，确认没有残留 `alice@hoc`、`bob@hoc`、`HOC-demo`、`HOC-admin`、`演示账户` 等字样。
+```bash
+curl -s http://172.16.173.140:3000/api/health
+# {"status":"ok","db":true,"redis":true}
+```
 
-交付文档位于 `docs/range-description.md`、`docs/ctf-listing.md`，并同步到 `/home/slsec/hoc-exchange/docs/`。
+部署前先确认 3000 端口空闲，历史上这个端口曾被其他论坛服务用过：
+
+```bash
+ssh slsec 'ss -ltn | grep ":3000 " || echo free'
+```
+
+## 从本地发布到服务器
+
+推荐把源码和镜像分开传：
+
+```bash
+# 本地打包源码（排除构建产物、依赖、环境变量和临时文件）
+tar -czf hoc-src.tar.gz \
+  --exclude=backend/target --exclude=frontend/node_modules --exclude=frontend/dist \
+  --exclude=.git --exclude=*.log --exclude=.env --exclude=./hoc-*
+
+scp hoc-src.tar.gz slsec@172.16.173.140:/home/slsec/
+ssh slsec 'mkdir -p ~/hoc-exchange && tar -xzf ~/hoc-src.tar.gz -C ~/hoc-exchange'
+```
+
+如果服务器拉依赖/镜像不稳定，本地构建并传镜像：
+
+```bash
+docker compose build
+docker save -o hoc-backend.tar hoc-backend:latest
+docker save -o hoc-frontend.tar hoc-frontend:latest
+scp hoc-backend.tar hoc-frontend.tar slsec@172.16.173.140:/home/slsec/
+ssh slsec 'docker load -i ~/hoc-backend.tar && docker load -i ~/hoc-frontend.tar'
+ssh slsec 'cd ~/hoc-exchange && docker compose up -d'
+```
+
+更新时注意：
+
+1. 改了前端要重新 `npm run build` 并重建 `hoc-frontend` 镜像，只替换文件不重建容器不会生效；
+2. 两个镜像要分别 `docker load` 后在 compose 中 `up -d --force-recreate` 对应服务；
+3. 启动后检查四个容器状态与健康接口：
+   ```bash
+   ssh slsec 'cd ~/hoc-exchange && docker compose ps'
+   curl -s http://172.16.173.140:3000/api/health
+   ```
+
+## 交付前清理与重置
+
+面向参赛者/靶场使用时，交付版本必须移除所有演示痕迹：
+
+1. 删除预置演示账号、演示社区代币、前端演示凭证；
+2. 确认源码和构建产物里没有 `alice@hoc`、`bob@hoc`、`HOC-demo`、`HOC-admin`、`演示账户`、`实验身份` 等字符串；
+3. 登录页只能有注册/登录，运营账号密码随机生成并只交给管理员，不写进文档或前端；
+4. 系统做市账户标记为 `system` 且不可登录；
+5. 清空旧数据卷并重建干净的赛季种子：
+   ```bash
+   cd ~/hoc-exchange
+   docker compose down -v
+   docker compose up -d --no-build
+   ```
+6. 验收数据量：
+   ```bash
+   docker compose ps
+   docker exec hoc-db-1 psql -U hoc -d hoc -tAc \
+     'select (select count(*) from users), (select count(*) from markets), (select count(*) from trades), (select count(*) from orders);'
+   ```
+   干净种子应只有 1 个运营账号 + 3 个 system 做市账号、4 个市场、192 笔历史成交等预期值。
+
+`docker compose down -v` 会删除 PostgreSQL/Redis 数据卷，执行前确认这是要清空的数据，生产使用期间禁止随手执行。
 
 ## 性能验证
 
-后端采用 Rust + Tokio 多线程、按市场/用户/池子/仓位分片锁，数据库 `synchronous_commit=off`，Nginx 开多 worker。2026-12-05 晚在 32 核服务器上做的远程压测结果：
+后端按市场/用户/池子/仓位分片锁，数据库 `synchronous_commit=off`，Nginx 多 worker。在 32 核服务器上验证过：
 
-- 48 个并发交易者：**1,695.8 ops/s**，约 **11.9 核等效**；
-- 32 个逻辑核全部负载超过 20%；
+- 48 个并发交易者：约 1,700 ops/s，约 12 核等效；
+- 32 个逻辑核负载均超过 20%；
 - p95 延迟约 40 ms；
-- 账本对账通过，全栈冒烟测试 61/61 通过。
+- 账本对账通过，冒烟测试 61/61 通过。
 
-## 踩坑记录
+压测后检查：
 
-- 3000 端口此前在 6 月由 `slsec-forum` 使用，HOC 部署前先确认端口空闲，避免 compose 启动时冲突。
-- 交付时把 `docs/`、镜像 tar、清理脚本分别通过多个压缩包同步，每次改完都要重新打包上传；注意 `--exclude=./hoc-*` 只排除临时镜像 tar，别把 `docs/hoc-*` 误删。
-- 前后端两套镜像的构建与加载是分开的，`docker load` 后要用 compose 重建对应容器，否则仍在跑旧镜像。
-- 数据库/Redis/后端端口在 compose 里显式绑定 `127.0.0.1`，否则 Docker 默认的 `0.0.0.0` 映射会把内部服务暴露到校园网。
+```bash
+curl -s http://172.16.173.140:3000/api/health
+docker logs --tail 100 hoc-backend-1
+```
+
+压测只针对测试环境，避免在正式对抗进行中压生产。
+
+## 常见故障
+
+- **3000 打不开**：`docker compose ps` 看 `hoc-frontend-1` 是否在跑；再 `ss -ltnp | grep 3000` 看端口是否被别的服务占用。
+- **健康检查 db/redis 为 false**：看 `docker logs hoc-db-1`、`docker logs hoc-redis-1`，确认 `.env` 端口与密码没改坏；数据库/Redis 只绑定 127.0.0.1 是正常设计，不要改成 `0.0.0.0`。
+- **更新后页面没变化**：前端容器仍在跑旧镜像；重新 build 并 recreate。
+- **运营账号登不上**：确认用的是当前随机密码而不是旧演示密码；必要时重新生成运营密码并重建数据库（会清空数据，慎用）。
+- **端口冲突**：先停掉占用 3000 的旧服务，再启动 HOC，不要同时起两个都在 3000 的容器。
