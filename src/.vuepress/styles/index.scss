@@ -986,6 +986,8 @@ em strong {
 }
 
 #app [vp-content] table {
+  display: table;
+  width: 100%;
   margin: 1.4rem 0;
   border: 1px solid var(--sl-line-strong);
   border-radius: 14px;
