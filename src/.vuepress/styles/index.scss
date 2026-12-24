@@ -66,6 +66,9 @@
 
   // ---- 淡墨文字阴影：朝右下方投射，给标题与粗体一点纸面浮起的层次 ----
   --sl-text-shadow: 2px 2px 2px rgb(20 20 19 / 9%), 4px 5px 12px rgb(20 20 19 / 5%);
+  // 图标投影：与文字阴影同方向
+  --sl-icon-filter: drop-shadow(2px 2px 2px rgb(20 20 19 / 9%))
+    drop-shadow(4px 5px 10px rgb(20 20 19 / 5%));
 
   // ---- typography：衬线体（Lora / Georgia 英文，中文回退思源宋体 / 宋体）----
   --sl-font-display: "Lora", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
@@ -161,6 +164,31 @@
     -2px 4px 4px rgb(201 100 66 / 12%),
     2px 4px 4px rgb(201 100 66 / 12%),
     0 7px 6px rgb(201 100 66 / 14%);
+  // 图标发光：默认暖灰，强调色图标按橙 / 蓝 / 绿匹配微光
+  --sl-icon-filter:
+    drop-shadow(-1px 2px 2px rgb(176 174 165 / 13%))
+    drop-shadow(1px 2px 2px rgb(176 174 165 / 13%))
+    drop-shadow(-2px 4px 4px rgb(176 174 165 / 9%))
+    drop-shadow(2px 4px 4px rgb(176 174 165 / 9%))
+    drop-shadow(0 7px 6px rgb(176 174 165 / 11%));
+  --sl-icon-accent-glow:
+    drop-shadow(-1px 2px 2px rgb(201 100 66 / 17%))
+    drop-shadow(1px 2px 2px rgb(201 100 66 / 17%))
+    drop-shadow(-2px 4px 4px rgb(201 100 66 / 12%))
+    drop-shadow(2px 4px 4px rgb(201 100 66 / 12%))
+    drop-shadow(0 7px 6px rgb(201 100 66 / 14%));
+  --sl-icon-blue-glow:
+    drop-shadow(-1px 2px 2px rgb(106 155 204 / 18%))
+    drop-shadow(1px 2px 2px rgb(106 155 204 / 18%))
+    drop-shadow(-2px 4px 4px rgb(106 155 204 / 12%))
+    drop-shadow(2px 4px 4px rgb(106 155 204 / 12%))
+    drop-shadow(0 7px 6px rgb(106 155 204 / 14%));
+  --sl-icon-green-glow:
+    drop-shadow(-1px 2px 2px rgb(120 140 93 / 18%))
+    drop-shadow(1px 2px 2px rgb(120 140 93 / 18%))
+    drop-shadow(-2px 4px 4px rgb(120 140 93 / 12%))
+    drop-shadow(2px 4px 4px rgb(120 140 93 / 12%))
+    drop-shadow(0 7px 6px rgb(120 140 93 / 14%));
 
   --vp-c-control: rgb(176 174 165 / 10%);
   --vp-c-control-hover: rgb(176 174 165 / 17%);
@@ -268,7 +296,43 @@ em strong {
   color: var(--sl-accent-text);
 }
 
+// 图标：浅色模式右下淡墨投影，深色模式按图标颜色匹配微光
+#app .vp-icon,
+#app svg.icon,
+#app .vp-nav-logo {
+  filter: var(--sl-icon-filter);
+  transition: filter 0.2s ease;
+}
+
 // 深色模式：橙色文字 / 链接 / 标签泛橙色微光
+// 深色模式：强调色图标使用橙 / 蓝 / 绿对应微光
+[data-theme="dark"] #app .vp-project-home .vp-highlights > .vp-highlight-item-wrapper:nth-child(3n+1),
+[data-theme="dark"] #app .vp-project-home .vp-features > .vp-feature-item:nth-child(3n+1),
+[data-theme="dark"] #app .vp-catalog-item:nth-child(3n+1) {
+  --sl-icon-filter: var(--sl-icon-accent-glow);
+}
+
+[data-theme="dark"] #app .vp-project-home .vp-highlights > .vp-highlight-item-wrapper:nth-child(3n+2),
+[data-theme="dark"] #app .vp-project-home .vp-features > .vp-feature-item:nth-child(3n+2),
+[data-theme="dark"] #app .vp-catalog-item:nth-child(3n+2) {
+  --sl-icon-filter: var(--sl-icon-blue-glow);
+}
+
+[data-theme="dark"] #app .vp-project-home .vp-highlights > .vp-highlight-item-wrapper:nth-child(3n+3),
+[data-theme="dark"] #app .vp-project-home .vp-features > .vp-feature-item:nth-child(3n+3),
+[data-theme="dark"] #app .vp-catalog-item:nth-child(3n+3) {
+  --sl-icon-filter: var(--sl-icon-green-glow);
+}
+
+[data-theme="dark"] #app .vp-page-title h1 .vp-icon,
+[data-theme="dark"] #app .vp-sidebar-header .vp-icon,
+[data-theme="dark"] #app .vp-sidebar-link.active .vp-icon,
+[data-theme="dark"] #app .vp-sidebar-link:hover .vp-icon,
+[data-theme="dark"] #app .vp-dropdown-item .vp-icon,
+[data-theme="dark"] #app .vp-nav-logo {
+  --sl-icon-filter: var(--sl-icon-accent-glow);
+}
+
 [data-theme="dark"] #app em,
 [data-theme="dark"] #app [vp-content] a,
 [data-theme="dark"] #app .sl-eyebrow,
