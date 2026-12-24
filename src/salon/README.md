@@ -35,7 +35,7 @@ category:
   </article>
   <article class="sl-salon-card">
     <div class="sl-salon-meta">
-      <span class="sl-salon-tag">Open Source</span>
+      <span class="sl-salon-tag is-blue">Open Source</span>
     </div>
     <h3>开源与传承</h3>
     <p>实验室的讲稿、平台、工具和出题源码都会尽量公开。每一期沙龙留下的材料，都是给下一届的礼物。</p>

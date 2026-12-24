@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
   <path d="M38 150c-10-62 30-112 92-122 58-9 118 12 148 62 30 48 10 112-48 134-64 24-142 12-176-32-8-10-14-20-16-42z" fill="#eae7da"/>
-  <path d="M52 70c34-34 88-46 136-32" stroke="#6b7d5c" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10" opacity=".6"/>
-  <circle cx="272" cy="86" r="5" fill="#c96442" opacity=".6"/>
+  <path d="M52 70c34-34 88-46 136-32" stroke="#788c5d" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10" opacity=".6"/>
+  <circle cx="272" cy="86" r="5" fill="#6a9bcc" opacity=".6"/>
 
   <!-- 叠放的卡片 -->
   <rect x="66" y="70" width="112" height="138" rx="12" fill="#fffdf8" stroke="#30302e" stroke-width="4.5" transform="rotate(-9 122 139)"/>
@@ -11,7 +11,7 @@
   <!-- 指南针 -->
   <circle cx="208" cy="128" r="58" fill="#fffdf8" stroke="#30302e" stroke-width="4.5"/>
   <circle cx="208" cy="128" r="42" fill="none" stroke="#d1cfc5" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
-  <path d="M208 82l14 36 36 10-36 10-14 36-14-36-36-10 36-10z" fill="#d97757" stroke="#c96442" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M208 82l14 36 36 10-36 10-14 36-14-36-36-10 36-10z" fill="#d97757" stroke="#d97757" stroke-width="3.5" stroke-linejoin="round"/>
   <circle cx="208" cy="128" r="7" fill="#30302e"/>
   <path d="M174 180c24 12 50 12 74 0" stroke="#30302e" stroke-width="3.5" stroke-linecap="round" opacity=".28"/>
 </svg>

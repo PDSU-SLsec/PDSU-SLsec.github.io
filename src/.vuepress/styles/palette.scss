@@ -1,38 +1,38 @@
 // =====================================================
-// SLsec 实验室调色板 —— Claude 风格暖色系统
-// Parchment / Ivory / Terracotta / Warm Charcoal
-// 所有中性色都带一点暖黄或橄榄底调，不使用冷灰蓝
+// SLsec 实验室调色板 —— Anthropic Brand Styling
+// Dark #141413 · Light #faf9f5 · Mid Gray #b0aea5 · Light Gray #e8e6dc
+// Accent: Orange #d97757 · Blue #6a9bcc · Green #788c5d
 // =====================================================
 
-// 背景：羊皮纸（浅色） / 近黑暖炭（深色）
+// 背景：Light 纸面（浅色） / Dark 墨色（深色）
 $vp-c-bg: (
-  light: #f5f4ed,
+  light: #faf9f5,
   dark: #141413,
 );
 $vp-c-bg-alt: (
-  light: #f0eee6,
+  light: #f5f4ed,
   dark: #1f1e1c,
 );
 $vp-c-bg-elv: (
-  light: #faf9f5,
+  light: #ffffff,
   dark: #30302e,
 );
 $vp-c-bg-soft: (
-  light: #f0eee6,
+  light: #f5f4ed,
   dark: #1f1e1c,
 );
 $vp-c-bg-elv-soft: (
-  light: #faf9f5,
+  light: #ffffff,
   dark: #30302e,
 );
 
-// 文字：近黑暖炭 / 象牙白
+// 文字：Dark #141413 / Light #faf9f5
 $vp-c-text: (
   light: #141413,
   dark: #faf9f5,
 );
 
-// 边框与分隔线：奶油色暖边
+// 边框与分隔线：Light Gray #e8e6dc
 $vp-c-border: (
   light: #d1cfc5,
   dark: #4a4a46,
@@ -60,25 +60,25 @@ $vp-c-control-disabled: (
   dark: #30302e,
 );
 
-// 品牌色：陶土红 Terracotta / 珊瑚 Coral
+// 强调色：Orange #d97757（主）/ Blue #6a9bcc（次）/ Green #788c5d（辅）
 $vp-c-accent: (
-  light: #c96442,
-  dark: #d97757,
+  light: #b55536,
+  dark: #e08a6b,
 );
 $vp-c-accent-bg: (
-  light: #c96442,
+  light: #d97757,
   dark: #d97757,
 );
 $vp-c-accent-hover: (
   light: #b55536,
-  dark: #e08a6c,
+  dark: #e08a6b,
 );
 $vp-c-accent-soft: (
   light: #f7e9e2,
-  dark: rgb(201 100 66 / 17%),
+  dark: rgb(217 119 87 / 17%),
 );
 
-// 字体：英文用 Times New Roman，中文标题用宋体/思源宋体，正文用思源黑体
-$vp-font: '"Times New Roman", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"';
-$vp-font-heading: '"Times New Roman", "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Source Han Serif SC", Georgia, serif';
+// 字体：标题 Poppins（Arial fallback），正文 Lora（Georgia fallback）
+$vp-font: '"Lora", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif';
+$vp-font-heading: '"Poppins", "Arial", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 $vp-font-mono: '"JetBrains Mono", "Cascadia Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace';

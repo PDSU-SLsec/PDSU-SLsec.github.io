@@ -1,10 +1,10 @@
-// 主题色：陶土红 Terracotta（Claude 品牌强调色）
-$theme-color: #c96442;
+// 主题色：Orange #d97757（Anthropic 主强调色）
+$theme-color: #d97757;
 
-// 标签 / 分类使用的暖色序列（陶土、赭石、鼠尾草、黏土、橄榄、绯红）
-$colors: #c96442, #d97757, #a3773f, #74835f, #b06b4b, #96704a, #84814f, #b53333, #5e7a73;
+// 标签 / 分类使用的强调色序列（橙、蓝、绿轮换）
+$colors: #d97757, #6a9bcc, #788c5d, #c46345, #8fb7da, #9cb089, #d97757, #6a9bcc, #788c5d;
 
-// 代码块配色：象牙纸面 + 暖墨色
+// 代码块配色：Light 纸面 + Dark 墨色
 $code-color: (
   light: #3d3d3a,
   dark: #e0ded5,

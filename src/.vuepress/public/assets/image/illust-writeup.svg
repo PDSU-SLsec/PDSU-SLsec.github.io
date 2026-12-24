@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none">
   <path d="M38 150c-10-62 30-112 92-122 58-9 118 12 148 62 30 48 10 112-48 134-64 24-142 12-176-32-8-10-14-20-16-42z" fill="#1f1d1a"/>
   <path d="M52 70c34-34 88-46 136-32" stroke="#d97757" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10" opacity=".65"/>
-  <circle cx="268" cy="72" r="6" fill="#d97757" opacity=".7"/>
-  <circle cx="38" cy="196" r="4" fill="#8fa07c" opacity=".8"/>
+  <circle cx="268" cy="72" r="6" fill="#6a9bcc" opacity=".7"/>
+  <circle cx="38" cy="196" r="4" fill="#9cb089" opacity=".8"/>
   <!-- 稿纸 -->
   <rect x="74" y="58" width="150" height="160" rx="14" fill="#faf9f5" stroke="#d97757" stroke-width="4.5" transform="rotate(-4 149 138)"/>
   <path d="M104 96l100-7M102 122l92-7M100 148l74-6M98 174l84-6" stroke="#87867f" stroke-width="4" stroke-linecap="round" transform="rotate(-4 149 138)"/>
   <!-- 小旗 -->
-  <path d="M184 82l34-3-8 15 11 13-38 3z" fill="#c96442"/>
+  <path d="M184 82l34-3-8 15 11 13-38 3z" fill="#d97757"/>
   <!-- 羽毛笔 -->
-  <path d="M248 206c-14-44-4-96 34-132-2 42-6 92-22 116-4 6-8 12-12 16z" fill="#e08a6d" stroke="#d97757" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M248 206c-14-44-4-96 34-132-2 42-6 92-22 116-4 6-8 12-12 16z" fill="#e08a6c" stroke="#d97757" stroke-width="4" stroke-linejoin="round"/>
   <path d="M262 112c-14 22-24 48-28 72" stroke="#faf9f5" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
   <path d="M206 212c18 6 38 6 56-2" stroke="#b0aea5" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
   <!-- 小星 -->

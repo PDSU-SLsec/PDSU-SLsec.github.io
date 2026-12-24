@@ -5,32 +5,50 @@
 // 仅复用 VuePress Theme Hope 的功能与结构，视觉全部重做
 // ============================================================
 
+/* ============================================================
+// SLsec 实验室 · Anthropic Brand Styling
+// Main: Dark #141413 · Light #faf9f5 · Mid Gray #b0aea5 · Light Gray #e8e6dc
+// Accent: Orange #d97757 · Blue #6a9bcc · Green #788c5d
+// Headings: Poppins (Arial fallback) · Body: Lora (Georgia fallback)
+// ============================================================ */
+
 :root {
   color-scheme: light;
 
   // ---- surfaces & background ----
-  --sl-bg: #f5f4ed;
-  --sl-bg-soft: #f0eee6;
-  --sl-surface: #faf9f5;
-  --sl-surface-2: #ffffff;
+  --sl-bg: #faf9f5;
+  --sl-bg-soft: #f5f4ed;
+  --sl-surface: #ffffff;
+  --sl-surface-2: #f5f4ed;
   --sl-sand: #e8e6dc;
-  --sl-chip: #f0eee6;
+  --sl-chip: #e8e6dc;
 
   // ---- warm ink & neutrals ----
   --sl-text: #141413;
   --sl-text-2: #5e5d59;
   --sl-text-3: #87867f;
-  --sl-charcoal: #4d4c48;
-  --sl-dark-warm: #3d3d3a;
+  --sl-mid-gray: #b0aea5;
+  --sl-light-gray: #e8e6dc;
+  --sl-charcoal: #30302e;
+  --sl-dark-warm: #3d3c37;
 
-  // ---- terracotta accents ----
-  --sl-accent: #c96442;
-  --sl-accent-2: #d97757;
+  // ---- accents: Orange / Blue / Green ----
+  --sl-orange: #d97757;
+  --sl-blue: #6a9bcc;
+  --sl-green: #788c5d;
+  --sl-orange-soft: #f7e9e2;
+  --sl-blue-soft: #e9f1f8;
+  --sl-green-soft: #edf1e6;
+
+  --sl-accent: var(--sl-orange);
+  --sl-accent-2: var(--sl-blue);
   --sl-accent-strong: #b55536;
-  --sl-accent-soft: #f7e9e2;
-  --sl-accent-ink: #faf9f5;
-  --sl-sage: #7c8b6f;
-  --sl-sage-soft: #ecefe5;
+  --sl-accent-hover: #c46345;
+  --sl-accent-text: #b55536;
+  --sl-accent-soft: var(--sl-orange-soft);
+  --sl-accent-ink: #141413;
+  --sl-sage: var(--sl-green);
+  --sl-sage-soft: var(--sl-green-soft);
 
   // ---- borders, rings & shadows ----
   --sl-line: #f0eee6;
@@ -40,9 +58,9 @@
   --sl-shadow-whisper: 0 4px 24px rgb(0 0 0 / 5%);
   --sl-shadow-ring: 0 0 0 1px var(--sl-ring);
 
-  // ---- typography：英文用 Times New Roman，中文正文黑体、标题宋体 ----
-  --sl-font-display: "Times New Roman", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --sl-font-body: "Times New Roman", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  // ---- typography：Headings Poppins (Arial fallback) / Body Lora (Georgia fallback) ----
+  --sl-font-display: "Poppins", "Arial", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --sl-font-body: "Lora", "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
   --sl-font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --sl-max: 1200px;
@@ -67,7 +85,7 @@
   --vp-c-border: var(--sl-ring);
   --vp-c-border-hard: var(--sl-ring-deep);
   --vp-c-divider: var(--sl-line-strong);
-  --vp-c-accent: var(--sl-accent);
+  --vp-c-accent: var(--sl-accent-text);
   --vp-c-accent-bg: var(--sl-accent);
   --vp-c-accent-hover: var(--sl-accent-strong);
   --vp-c-accent-soft: var(--sl-accent-soft);
@@ -91,16 +109,27 @@
   --sl-text: #faf9f5;
   --sl-text-2: #b0aea5;
   --sl-text-3: #87867f;
+  --sl-mid-gray: #b0aea5;
+  --sl-light-gray: #e8e6dc;
   --sl-charcoal: #d1cfc5;
   --sl-dark-warm: #e0ded5;
 
-  --sl-accent: #d97757;
-  --sl-accent-2: #e08a6c;
-  --sl-accent-strong: #e69074;
-  --sl-accent-soft: rgb(201 100 66 / 17%);
-  --sl-accent-ink: #faf9f5;
-  --sl-sage: #9aad88;
-  --sl-sage-soft: rgb(124 139 111 / 18%);
+  --sl-orange: #e08a6b;
+  --sl-blue: #8fb7da;
+  --sl-green: #9cb089;
+  --sl-orange-soft: rgb(217 119 87 / 17%);
+  --sl-blue-soft: rgb(106 155 204 / 18%);
+  --sl-green-soft: rgb(120 140 93 / 20%);
+
+  --sl-accent: var(--sl-orange);
+  --sl-accent-2: var(--sl-blue);
+  --sl-accent-strong: #f0a184;
+  --sl-accent-hover: #f0a184;
+  --sl-accent-text: #e8906f;
+  --sl-accent-soft: var(--sl-orange-soft);
+  --sl-accent-ink: #141413;
+  --sl-sage: var(--sl-green);
+  --sl-sage-soft: var(--sl-green-soft);
 
   --sl-line: #30302e;
   --sl-line-strong: #3d3d3a;
@@ -166,7 +195,7 @@ body {
   background: var(--sl-ring-deep);
 }
 
-// 全站标题：衬线，单一字重 500
+// 全站标题：Poppins SemiBold（中文回退 Noto Sans SC / 苹方 / 雅黑）
 #app h1,
 #app h2,
 #app h3,
@@ -174,13 +203,13 @@ body {
 #app h5,
 #app h6 {
   font-family: var(--sl-font-display);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.012em;
 }
 
 // 强调斜体：陶土红
 em {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
   font-style: italic;
 }
 
@@ -219,7 +248,7 @@ em {
   color: var(--sl-text);
   font-family: var(--sl-font-display);
   font-size: 1.32rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -317,7 +346,7 @@ em {
 }
 
 #app .vp-dropdown-item .vp-icon {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 // 深色模式按钮 & 搜索按钮
@@ -482,7 +511,7 @@ em {
 
 #app .vp-sidebar-header .vp-icon {
   margin-inline-end: 0.45em;
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
   font-size: 0.95em;
 }
 
@@ -535,18 +564,18 @@ em {
 }
 
 #app .vp-sidebar-link:hover .vp-icon {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 #app .vp-sidebar-link.active {
   background: var(--sl-accent-soft);
-  color: var(--sl-accent) !important;
+  color: var(--sl-accent-text) !important;
   font-weight: 500;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sl-accent) 24%, transparent);
 }
 
 #app .vp-sidebar-link.active .vp-icon {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 #app .vp-sidebar-mask {
@@ -577,7 +606,7 @@ em {
 }
 
 #app .vp-breadcrumb .route-link:hover {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 #app .vp-breadcrumb .vp-icon {
@@ -597,7 +626,7 @@ em {
   color: var(--sl-text);
   font-family: var(--sl-font-display);
   font-size: clamp(2rem, 3.4vw, 2.6rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.018em;
   text-wrap: balance;
@@ -606,7 +635,7 @@ em {
 #app .vp-page-title h1 .vp-icon {
   flex: 0 0 auto;
   margin-inline-end: 0;
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
   font-size: 0.82em;
 }
 
@@ -653,7 +682,7 @@ em {
 
 #app .vp-page-title .page-category-item {
   background: var(--sl-accent-soft) !important;
-  color: var(--sl-accent) !important;
+  color: var(--sl-accent-text) !important;
 }
 
 #app .vp-page-title .page-tag-item {
@@ -689,7 +718,7 @@ em {
 #app [vp-content] h6 {
   color: var(--sl-text);
   font-family: var(--sl-font-display);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.012em;
   border-bottom: none;
 }
@@ -737,7 +766,7 @@ em {
 }
 
 #app [vp-content] a {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--sl-accent) 40%, transparent);
@@ -763,7 +792,7 @@ em {
 
 #app [vp-content] ul > li::marker,
 #app [vp-content] ol > li::marker {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 #app [vp-content] blockquote {
@@ -788,7 +817,7 @@ em {
   padding: 0.12em 0.42em;
   border-radius: 6px;
   background: var(--sl-chip);
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
   font-family: var(--sl-font-mono);
   font-size: 0.86em;
   font-weight: 400;
@@ -896,7 +925,7 @@ em {
   align-items: center;
   gap: 0.5em;
   margin: 0.1rem 0 0.45rem;
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
   font-family: var(--sl-font-body);
   font-size: 0.76rem;
   font-weight: 600;
@@ -936,7 +965,7 @@ em {
 }
 
 #app .hint-container.important .hint-container-title {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 #app .hint-container.warning,
@@ -992,7 +1021,7 @@ em {
 
 #app .hint-container.details[open] summary {
   margin-bottom: 0.6rem;
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 // 目录卡片（<Catalog />）
@@ -1014,7 +1043,7 @@ em {
   color: var(--sl-text);
   font-family: var(--sl-font-display);
   font-size: 1.18rem !important;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0;
 }
 
@@ -1070,6 +1099,21 @@ em {
     box-shadow 0.25s ease;
 }
 
+#app .vp-catalog-item:nth-child(3n+1) {
+  --tint: var(--sl-orange);
+  --tint-soft: var(--sl-orange-soft);
+}
+
+#app .vp-catalog-item:nth-child(3n+2) {
+  --tint: var(--sl-blue);
+  --tint-soft: var(--sl-blue-soft);
+}
+
+#app .vp-catalog-item:nth-child(3n+3) {
+  --tint: var(--sl-green);
+  --tint-soft: var(--sl-green-soft);
+}
+
 #app .vp-catalog-title .vp-icon {
   display: inline-grid;
   flex: 0 0 auto;
@@ -1077,8 +1121,8 @@ em {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: var(--sl-chip);
-  color: var(--sl-charcoal);
+  background: var(--tint-soft, var(--sl-chip));
+  color: var(--tint, var(--sl-charcoal));
   font-size: 1rem;
   transition:
     background-color 0.25s ease,
@@ -1106,12 +1150,12 @@ em {
 }
 
 #app .vp-catalog-title:hover .vp-icon {
-  background: var(--sl-accent-soft);
-  color: var(--sl-accent);
+  background: var(--tint, var(--sl-accent));
+  color: var(--sl-accent-ink);
 }
 
 #app .vp-catalog-title:hover::after {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
   transform: translate(2px, -2px);
 }
 
@@ -1176,7 +1220,7 @@ em {
 }
 
 #app .vp-page-nav .auto-link .vp-icon {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 // 页面底部元信息
@@ -1229,7 +1273,7 @@ em {
 #app .vp-toc-link:hover,
 #app .vp-toc-link.active {
   background: var(--sl-chip);
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 #app .vp-toc-marker {
@@ -1269,7 +1313,7 @@ em {
 }
 
 #app .vp-footer-wrapper a:hover {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 #app .vp-copyright {
@@ -1342,7 +1386,7 @@ em {
     color: var(--sl-text);
     font-family: var(--sl-font-display);
     font-size: clamp(2.55rem, 5.4vw, 4rem);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.018em;
     background: none !important;
@@ -1367,7 +1411,7 @@ em {
   }
 
   #main-description em {
-    color: var(--sl-accent);
+    color: var(--sl-accent-text);
     font-style: italic;
     font-weight: 500;
   }
@@ -1419,8 +1463,8 @@ em {
     }
 
     &.primary:hover {
-      background: var(--sl-accent-strong);
-      box-shadow: 0 0 0 1px var(--sl-accent-strong);
+      background: var(--sl-accent-hover);
+      box-shadow: 0 0 0 1px var(--sl-accent-hover);
     }
 
     &:not(.primary) {
@@ -1567,7 +1611,7 @@ em {
     align-items: center;
     gap: 10px;
     margin-bottom: 14px;
-    color: var(--sl-accent);
+    color: var(--sl-accent-text);
     font-family: var(--sl-font-body);
     font-size: 0.7rem;
     font-style: normal;
@@ -1593,14 +1637,14 @@ em {
     color: var(--sl-text);
     font-family: var(--sl-font-display);
     font-size: clamp(1.95rem, 3.5vw, 2.9rem);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.018em;
     text-align: start;
     text-wrap: balance;
 
     em {
-      color: var(--sl-accent);
+      color: var(--sl-accent-text);
       font-style: italic;
     }
   }
@@ -1617,7 +1661,7 @@ em {
     margin-bottom: 14px;
     padding-left: 30px;
     background: linear-gradient(var(--sl-accent), var(--sl-accent)) left center / 20px 1px no-repeat;
-    color: var(--sl-accent);
+    color: var(--sl-accent-text);
     font-family: var(--sl-font-body);
     font-size: 0.7rem;
     font-style: normal;
@@ -1644,6 +1688,25 @@ em {
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.65;
+  }
+
+  // ---------- 非文本形状：橙 / 蓝 / 绿 三色循环 ----------
+  .vp-highlights > .vp-highlight-item-wrapper,
+  .vp-features > .vp-feature-item {
+    --tint: var(--sl-orange);
+    --tint-soft: var(--sl-orange-soft);
+  }
+
+  .vp-highlights > .vp-highlight-item-wrapper:nth-child(3n+2),
+  .vp-features > .vp-feature-item:nth-child(3n+2) {
+    --tint: var(--sl-blue);
+    --tint-soft: var(--sl-blue-soft);
+  }
+
+  .vp-highlights > .vp-highlight-item-wrapper:nth-child(3n+3),
+  .vp-features > .vp-feature-item:nth-child(3n+3) {
+    --tint: var(--sl-green);
+    --tint-soft: var(--sl-green-soft);
   }
 
   // ---------- 要点卡片（res-card 风格） ----------
@@ -1702,7 +1765,7 @@ em {
       }
 
       &::after {
-        color: var(--sl-accent);
+        color: var(--sl-accent-text);
         transform: translate(2px, -2px);
       }
     }
@@ -1728,7 +1791,7 @@ em {
     color: var(--sl-text);
     font-family: var(--sl-font-display);
     font-size: 1.1rem;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.35;
     letter-spacing: -0.012em;
   }
@@ -1741,8 +1804,8 @@ em {
     height: 38px;
     margin: 0 !important;
     border-radius: 10px;
-    background: var(--sl-chip);
-    color: var(--sl-charcoal) !important;
+    background: var(--tint-soft, var(--sl-chip));
+    color: var(--tint, var(--sl-charcoal)) !important;
     font-size: 1.05rem;
     transition:
       background-color 0.25s ease,
@@ -1751,8 +1814,8 @@ em {
   }
 
   .vp-highlight-item-wrapper:hover .vp-highlight-icon {
-    background: var(--sl-accent-soft);
-    color: var(--sl-accent) !important;
+    background: var(--tint, var(--sl-accent));
+    color: var(--sl-accent-ink) !important;
     transform: rotate(-4deg) scale(1.05);
   }
 
@@ -1823,7 +1886,7 @@ em {
     color: var(--sl-text);
     font-family: var(--sl-font-display);
     font-size: 1.32rem;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.012em;
 
@@ -1835,11 +1898,14 @@ em {
       height: 42px;
       margin: 0 !important;
       border-radius: 10px;
-      background: var(--sl-accent-soft);
-      color: var(--sl-accent) !important;
+      background: var(--tint-soft, var(--sl-accent-soft));
+      color: var(--tint, var(--sl-accent-text)) !important;
       font-size: 1.2rem;
       font-weight: 400;
-      transition: transform 0.35s var(--sl-ease);
+      transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.35s var(--sl-ease);
     }
   }
 
@@ -1889,7 +1955,7 @@ em {
     .vp-highlight-item-wrapper,
     .vp-feature-item {
       border-color: #30302e;
-      background: #1f1d1b;
+      background: #1f1e1d;
 
       &:hover {
         border-color: #4a4a46;
@@ -1900,19 +1966,37 @@ em {
       }
     }
 
+    .vp-highlights > .vp-highlight-item-wrapper,
+    .vp-features > .vp-feature-item {
+      --tint: #e08a6b;
+      --tint-soft: rgb(217 119 87 / 15%);
+    }
+
+    .vp-highlights > .vp-highlight-item-wrapper:nth-child(3n+2),
+    .vp-features > .vp-feature-item:nth-child(3n+2) {
+      --tint: #8fb7da;
+      --tint-soft: rgb(106 155 204 / 18%);
+    }
+
+    .vp-highlights > .vp-highlight-item-wrapper:nth-child(3n+3),
+    .vp-features > .vp-feature-item:nth-child(3n+3) {
+      --tint: #9cb089;
+      --tint-soft: rgb(120 140 93 / 22%);
+    }
+
     .vp-highlight-icon {
-      background: rgb(217 119 87 / 14%);
-      color: #e08a6c !important;
+      background: var(--tint-soft);
+      color: var(--tint) !important;
     }
 
     .vp-highlight-item-wrapper:hover .vp-highlight-icon {
-      background: rgb(217 119 87 / 24%);
-      color: #e69074 !important;
+      background: var(--tint);
+      color: #141413 !important;
     }
 
     .vp-feature-title .vp-icon {
-      background: rgb(217 119 87 / 14%);
-      color: #e08a6c !important;
+      background: var(--tint-soft);
+      color: var(--tint) !important;
     }
 
     .vp-highlight-item-wrapper::after {
@@ -2003,7 +2087,7 @@ em {
 }
 
 #app .vp-project-home .sl-ticker-group i {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
   font-size: 0.62rem;
   font-style: normal;
   transform: translateY(-1px);
@@ -2035,7 +2119,7 @@ em {
   color: #faf9f5;
   font-family: var(--sl-font-display);
   font-size: clamp(2rem, 3.4vw, 2.9rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.015em;
 }
@@ -2089,11 +2173,12 @@ em {
 #app .vp-project-home .sl-cta a.sl-cta-btn.is-primary {
   border-color: #d97757;
   background: #d97757;
-  color: #faf9f5 !important;
+  color: #141413 !important;
 }
 
 #app .vp-project-home .sl-cta a.sl-cta-btn.is-primary:hover {
-  background: #e08a6c;
+  background: #e08a6b;
+  color: #141413 !important;
 }
 
 [data-theme="dark"] #app .vp-project-home .sl-cta {
@@ -2272,7 +2357,7 @@ em {
   color: var(--sl-text);
   font-family: var(--sl-font-display);
   font-size: 1.16rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.35;
 }
@@ -2303,7 +2388,7 @@ em {
 }
 
 #app .vp-card-container .vp-card:hover::after {
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
   transform: translate(2px, -2px);
 }
 
@@ -2361,7 +2446,7 @@ em {
 
 #app .sl-salon-tag.is-accent {
   background: var(--sl-accent-soft);
-  color: var(--sl-accent);
+  color: var(--sl-accent-text);
 }
 
 #app .sl-salon-tag.is-sage {
@@ -2369,12 +2454,21 @@ em {
   color: var(--sl-sage);
 }
 
+#app .sl-salon-tag.is-blue {
+  background: var(--sl-blue-soft);
+  color: #3f6f99;
+}
+
+[data-theme="dark"] #app .sl-salon-tag.is-blue {
+  color: var(--sl-blue);
+}
+
 #app [vp-content] .sl-salon-card h3 {
   margin: 0 0 6px;
   color: var(--sl-text);
   font-family: var(--sl-font-display);
   font-size: 1.24rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.012em;
   line-height: 1.3;
 }
@@ -2431,16 +2525,16 @@ em {
 }
 
 #app [vp-content] a.sl-btn.is-primary {
-  border-color: var(--sl-accent);
+  border-color: var(--sl-accent-text);
   background: var(--sl-accent);
   box-shadow: 0 0 0 1px var(--sl-accent);
   color: var(--sl-accent-ink) !important;
 }
 
 #app [vp-content] a.sl-btn.is-primary:hover {
-  border-color: var(--sl-accent-strong);
-  background: var(--sl-accent-strong);
-  box-shadow: 0 0 0 1px var(--sl-accent-strong);
+  border-color: var(--sl-accent-hover);
+  background: var(--sl-accent-hover);
+  box-shadow: 0 0 0 1px var(--sl-accent-hover);
   color: var(--sl-accent-ink) !important;
 }
 
