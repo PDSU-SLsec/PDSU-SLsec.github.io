@@ -1510,24 +1510,6 @@ em strong {
     margin: 0;
   }
 
-  // 机构徽标胶囊
-  .vp-hero-infos::before {
-    content: "平顶山学院信息工程学院 · SLsec 网络安全实验室";
-    display: inline-flex;
-    align-items: center;
-    margin-bottom: 26px;
-    padding: 7px 15px 7px 28px;
-    border: 1px solid var(--sl-line-strong);
-    border-radius: 24px;
-    background: var(--sl-surface) radial-gradient(circle at 14px center, var(--sl-accent) 0 3.5px, transparent 4px) no-repeat;
-    color: var(--sl-charcoal);
-    font-family: var(--sl-font-body);
-    font-size: 0.78rem;
-    font-weight: 400;
-    line-height: 1.5;
-    letter-spacing: 0.01em;
-  }
-
   .vp-hero-title {
     margin: 0 0 24px;
     color: var(--sl-text);
@@ -2177,11 +2159,6 @@ em strong {
   .vp-hero-image.dark {
     display: block;
   }
-
-  .vp-hero-infos::before {
-    border-color: var(--sl-line-strong);
-    background-color: var(--sl-surface);
-  }
 }
 
 // 墨色章节在深色模式下降一档亮度，避免纯黑刺眼
@@ -2414,12 +2391,6 @@ em strong {
 
 @media (max-width: 719px) {
   #app .vp-project-home {
-    .vp-hero-infos::before {
-      padding: 6px 13px 6px 26px;
-      font-size: 0.68rem;
-      text-align: left;
-    }
-
     .vp-hero-title {
       margin-bottom: 18px;
     }
